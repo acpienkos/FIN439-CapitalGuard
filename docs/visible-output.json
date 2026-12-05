@@ -1,0 +1,154 @@
+{
+  "issuer_contract": {
+    "issuer": "AMZN",
+    "as_of": "2026-09-10",
+    "currency": "USD",
+    "headroom_unit": "USD millions",
+    "model_version": "capitalguard-v1",
+    "scenario": "base",
+    "min_cash_headroom": -11184.33148894611,
+    "min_headroom_year": 2028,
+    "accounting_valid": true,
+    "funding_feasible": false,
+    "reference_price": 251.89,
+    "defensible_range_usd_per_share": null
+  },
+  "annual_usdm": [
+    {
+      "year": 2026,
+      "sales": 831631.84,
+      "aws_sales": 171204.25,
+      "gross_margin": 0.51,
+      "cash_capex": 220000,
+      "signed_fcff": -82622.74977504488,
+      "ending_cash": 31778.41474495511,
+      "cash_floor": 25000,
+      "cash_headroom": 6778.414744955109,
+      "revolver_headroom": 15000,
+      "fcff_gap": 0.0
+    },
+    {
+      "year": 2027,
+      "sales": 948060.2975999999,
+      "aws_sales": 219141.44,
+      "gross_margin": 0.52,
+      "cash_capex": 230000.0,
+      "signed_fcff": -62343.70214359582,
+      "ending_cash": 25000.00000000001,
+      "cash_floor": 25000,
+      "cash_headroom": 1.0913936421275139e-11,
+      "revolver_headroom": 15000,
+      "fcff_gap": -7.275957614183426e-12
+    },
+    {
+      "year": 2028,
+      "sales": 1061827.533312,
+      "aws_sales": 269543.97119999997,
+      "gross_margin": 0.53,
+      "cash_capex": 220000.0,
+      "signed_fcff": -22043.82338150152,
+      "ending_cash": 13815.66851105389,
+      "cash_floor": 25000,
+      "cash_headroom": -11184.33148894611,
+      "revolver_headroom": 0,
+      "fcff_gap": -7.275957614183426e-12
+    },
+    {
+      "year": 2029,
+      "sales": 1168010.2866432003,
+      "aws_sales": 323452.76543999993,
+      "gross_margin": 0.535,
+      "cash_capex": 210000.0,
+      "signed_fcff": 14023.050668326676,
+      "ending_cash": 21028.202749666205,
+      "cash_floor": 25000,
+      "cash_headroom": -3971.797250333795,
+      "revolver_headroom": 0,
+      "fcff_gap": 3.2741809263825417e-11
+    },
+    {
+      "year": 2030,
+      "sales": 1261451.1095746565,
+      "aws_sales": 375205.2079103999,
+      "gross_margin": 0.54,
+      "cash_capex": 200000.0,
+      "signed_fcff": 46585.21303442262,
+      "ending_cash": 45819.0956724134,
+      "cash_floor": 25000,
+      "cash_headroom": 20819.0956724134,
+      "revolver_headroom": 15000,
+      "fcff_gap": -1.4551915228366852e-11
+    }
+  ],
+  "drivers": {
+    "aws_growth_pp": 0,
+    "gross_margin_pp": 0,
+    "future_capex_pct": 0
+  },
+  "funding_errors": [
+    "2028 cash_headroom: -11184.33 USDm",
+    "2029 cash_headroom: -3971.80 USDm"
+  ],
+  "accounting_errors": [],
+  "valuation_core_diagnostic": {
+    "per_share": 39.045021524942285,
+    "wacc": 0.1167257986116932,
+    "terminal_growth": 0.025,
+    "pv_explicit": -56872.832261328746,
+    "pv_terminal": 562654.7107391881,
+    "enterprise_value": 505781.87847785937,
+    "terminal_dependence": 1.112445373552106
+  },
+  "portfolio_case": {
+    "as_of": "2026-09-10",
+    "currency": "USD",
+    "balance": 100000,
+    "horizon_years": 5,
+    "cash_weight": 0.15,
+    "fund_amzn_weight": 0.04,
+    "amzn_stress_loss": 0.3,
+    "evidence_type": "synthetic_training"
+  },
+  "allocation": {
+    "eligible": false,
+    "gates": {
+      "Accounting reconciles": true,
+      "Projected corporate funding": false,
+      "Defensible range and margin of safety": false,
+      "Verified portfolio evidence": false,
+      "Five-year minimum horizon": true,
+      "Room under portfolio limits": true
+    },
+    "limits": {
+      "Direct issuer cap": 0.05,
+      "Aggregate issuer cap less indirect exposure": 0.066,
+      "Cash reserve headroom": 0.04999999999999999,
+      "Direct issuer stress loss budget": 0.03333333333333333
+    },
+    "binding": [
+      "Direct issuer stress loss budget"
+    ],
+    "illustrative_ceiling": 0.03333333333333333,
+    "indirect_exposure": 0.034,
+    "margin_of_safety": null,
+    "at_ceiling": {
+      "cash_weight": 0.11666666666666667,
+      "direct_amzn": 0.03333333333333333,
+      "aggregate_amzn": 0.06733333333333333,
+      "direct_stress_loss": 0.01
+    },
+    "recommended_direct_ceiling": 0.0,
+    "financial_action": "Do not initiate direct Amazon exposure"
+  },
+  "committee_use": [
+    "REVISE",
+    "Guarded filing evidence and personal review are pending."
+  ],
+  "published_case": {
+    "fcff_usd_bn": 54,
+    "enterprise_usd_bn": 918.0000000000001,
+    "equity_usd_bn": 908.0000000000001,
+    "expected_enterprise_usd_bn": 918,
+    "expected_equity_usd_bn": 908
+  }
+}

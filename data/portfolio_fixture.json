@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-09-10",
+  "currency": "USD",
+  "balance": 100000,
+  "horizon_years": 5,
+  "cash_weight": 0.15,
+  "fund_amzn_weight": 0.04,
+  "amzn_stress_loss": 0.30,
+  "evidence_type": "synthetic_training"
+}

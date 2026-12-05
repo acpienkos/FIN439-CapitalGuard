@@ -1,0 +1,57 @@
+# CapitalGuard
+
+OpenAI Codex assisted with design, implementation and validation. Purdue GenAI Studio is the configured filing review service. Andrew Pienkos owns the final analysis and decision after personal review.
+
+For education only. This is not investment advice.
+
+CapitalGuard links an Amazon financial forecast to a hypothetical long-term portfolio's direct-equity eligibility. This development snapshot recommends **no new direct Amazon position** and **revise before committee use**. At the September 10, 2026 retrospective cutoff, modeled base cash headroom reaches −$11.18 billion in FY2028. The core DCF, $39.05 per share against a dated $251.89 reference, is diagnostic. The portfolio holdings and stress are synthetic.
+
+## Launch on Windows
+
+Use standard 64-bit Python 3.13 and PowerShell. Open PowerShell at the repository root, then run:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open [http://127.0.0.1:8501](http://127.0.0.1:8501). If Python is installed without the Windows launcher, replace the first line with `python -m venv .venv` using Python 3.13. Package installation needs internet. The base application and tests run offline after installation, with no private files or API key.
+
+1. Read the two decisions on **Committee decision**.
+2. Inspect cash versus the floor on **Corporate finance**. Named scenarios stand on their own. Sidebar overlays apply to the selected scenario. Use **Reset to base case** to clear them.
+3. Open **Portfolio eligibility** to see the funding gate, evidence gates and position-size arithmetic.
+4. Open **Evidence & validation** to inspect the source passages, known-answer case, or download the deterministic output. Offline mode shows filing review pending.
+
+For the baseline JSON and development suite:
+
+```powershell
+.\.venv\Scripts\python.exe -m finance
+.\.venv\Scripts\python.exe -m unittest -v
+```
+
+The expected base result is in [visible-output.json](docs/visible-output.json). The clean-environment data path uses the bundled case exclusively. This launch was exercised with an existing installed Python 3.13.7 environment, and a separate human README-only run is pending.
+
+## Filing review
+
+To enable the optional authenticated request in the same PowerShell session as Streamlit:
+
+```powershell
+$env:GENAI_API_KEY = Read-Host 'Purdue GenAI Studio API key' -MaskInput
+$env:GENAI_MODEL = Read-Host 'Purdue model ID'
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Use PowerShell 7 for `-MaskInput`. Variables are read from the launch environment. The example configuration lists names only. Get your key and an authorized model ID from the [Purdue RCAC guide](https://docs.rcac.purdue.edu/services/genai/api/). Click **Request Purdue GenAI Studio review** only when ready to send the displayed filing excerpts to Purdue. Download the review record before closing the session.
+
+On API failure, expand **Manual fallback**. Send the exact displayed system message and prompt to the approved model. Paste the raw response and actual tool/model name. Run the same guards, compare the result against the filing and cash schedule, enter your personal disposition, and download the record. An invalid packet remains invalid and downloadable. An admissible flagged item can defer committee use pending review. Neither route turns model language into accounting inputs.
+
+## Data and repository map
+
+- `coursework/` contains the adapted corporate engine and reused portfolio helper. [Reuse and data ledger](docs/evidence-ledger.md)
+- `finance.py` constructs the typed issuer contract and evaluates allocation and review limits.
+- `data/` contains a deterministic synthetic portfolio fixture and short dated filing excerpts.
+- `evidence_review.py` submits and validates filing-narrative interpretations.
+- `app.py` is the Streamlit interface and `test_capitalguard.py` verifies development behavior.
+- [Draft decision memo](docs/decision-memo.md) · [Validation and AI use](docs/validation-and-ai-use.md) · [Launch draft](docs/launch-post.md) · [Manifest](docs/submission-manifest.csv)
+- The [locked workflow](docs/locked-changed-input-workflow.md) awaits student prediction and GitHub confirmation. Ordinary development scenarios are separate from that record.

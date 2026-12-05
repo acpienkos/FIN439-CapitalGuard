@@ -1,0 +1,15 @@
+item,status,location,title,duration_or_as_of,timestamp_index,access_checked,frozen_commit,notes
+Repository,pending,../,CapitalGuard,,,pending,,Add GitHub permalink after publication
+Visible executed output,draft,visible-output.json,Offline base case,2026-09-10,,pending,,Use frozen GitHub permalink
+Decision memo,draft,decision-memo.md,CapitalGuard decision memo,,,pending,,Attach same frozen Markdown
+Validation and AI use,draft,validation-and-ai-use.md,Validation and AI use,,,pending,,Awaiting actual review and locked test
+Video 1,pending,,How CapitalGuard was built with AI,Max 6:00,,pending,,Unlisted or public YouTube
+Transcript Video 1,pending,,Corrected transcript 1,,,pending,,Prepare after genuine recording
+Video 2,pending,,Technical walkthrough,Max 10:00,,pending,,Unlisted or public YouTube
+Transcript Video 2,pending,,Corrected transcript 2,,,pending,,Prepare after genuine recording
+Video 3,pending,,Committee presentation,Max 8:00,,pending,,Running app at opening
+Transcript Video 3,pending,,Corrected transcript 3,,,pending,,Prepare after genuine recording
+Launch post,draft,launch-post.md,CapitalGuard launch draft,,,pending,,Attach frozen Markdown
+AI component and validation,draft,../evidence_review.py,Purdue API request_review and validate,,,pending,,Validation location docs/validation-and-ai-use.md
+Research evolution,not applicable,,Editions A and B,,,not applicable,,Private comparison under public instructions
+Optional deployed output,optional,,Deployment,,,not applicable,,Local app launch supported

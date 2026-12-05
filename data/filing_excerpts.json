@@ -1,0 +1,37 @@
+[
+  {
+    "id": "OPENAI_TERMS",
+    "event": "openai_commitment",
+    "published": "2026-07-30",
+    "locator": "Amazon Q2 2026 Form 10-Q, Note 2, OpenAI, commitment terms",
+    "text": "we agreed to purchase additional shares of Series C Preferred Stock"
+  },
+  {
+    "id": "OPENAI_Q2",
+    "event": "openai_commitment",
+    "published": "2026-07-30",
+    "locator": "Amazon Q2 2026 Form 10-Q, Note 2, OpenAI, in-period payment",
+    "text": "In Q2 2026, we invested $13.7 billion of the Commitment Amount in Series C Preferred Stock."
+  },
+  {
+    "id": "OPENAI_SETTLEMENT",
+    "event": "openai_commitment",
+    "published": "2026-07-30",
+    "locator": "Amazon Q2 2026 Form 10-Q, Note 2, OpenAI, subsequent event",
+    "text": "Subsequent to June 30, 2026, we invested the remaining $21.3 billion Commitment Amount"
+  },
+  {
+    "id": "OPENAI_MDA",
+    "event": "openai_commitment",
+    "published": "2026-07-30",
+    "locator": "Amazon Q2 2026 Form 10-Q, MD&A, Liquidity and Capital Resources",
+    "text": "Subsequent to June 30, 2026, we funded the remaining Commitment Amount of $21.3 billion."
+  },
+  {
+    "id": "ISSUANCE",
+    "event": "july_debt",
+    "published": "2026-07-30",
+    "locator": "Amazon Q2 2026 Form 10-Q, Note 5, Debt, subsequent issuance",
+    "text": "Subsequent to June 30, 2026, we issued $25.0 billion of U.S. Dollar-denominated Notes"
+  }
+]

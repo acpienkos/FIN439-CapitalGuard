@@ -1,0 +1,19 @@
+# CapitalGuard committee decision memo — draft
+
+OpenAI Codex assisted with design, implementation and validation. Purdue GenAI Studio is the configured filing review service. Andrew Pienkos owns the final analysis and decision after personal review.
+
+For education only. This is not investment advice.
+
+**Financial decision — retain 0% new direct Amazon exposure.** In the September 10, 2026 retrospective research case, the funding model projects a peak year-end cash-floor shortfall of $11.18 billion in FY2028 under the base financing schedule. FY2029 falls $3.97 billion below the floor. A favorable valuation screen would not overcome the funding veto.
+
+**System-use decision — revise before committee approval.** Approve continued analytical work and independent validation. Review the material cash flows against the filing, obtain the corrected AI evidence record and a human README-only launch, and confirm the hypothetical portfolio rationale before asking for system approval.
+
+| Evidence | Decision implication |
+|---|---|
+| Signed cash flows reconcile. Funding passes only in the inherited favorable case among the three named cases. | Conditional financing and reinvestment assumptions dominate. A favorable path is insufficient to support a defensible downside. |
+| $39.05 per share core DCF against $251.89 dated price. Terminal PV is 111.2% of operating EV because early discounted FCFF is negative. | Core value excludes a complete strategic asset/tax appraisal. Walmart and Microsoft multiples differ in economic mix and reporting basis. No dependable investment range is established. |
+| Synthetic $100,000, five-year portfolio. 3.40% embedded AMZN. A 30% direct-price stress and 1% portfolio loss budget imply a 3.33% sizing ceiling. | 3.33% is the illustrative arithmetic ceiling. Corporate funding, valuation and portfolio-evidence gates keep the decision ceiling at 0%. |
+
+**Committee ask.** Keep direct Amazon exposure at zero and authorize source reconciliation and independent validation. Reconsider at the next quarterly disclosure or upon a documented material financing change. Rerun the approved forecast and require minimum headroom ≥ $0 across its years, price ≤ 80% of a defensible downside valuation, ≥10% accessible reserve, ≤5% direct exposure, ≤10% aggregate Amazon exposure and ≤1% direct stress contribution. Policy choices are provisional and need student approval.
+
+Annual forecast cash cannot establish intra-year liquidity or issuer default. Synthetic holdings and stress do not establish achievable returns, actual look-through, or acceptable risk for a real investor. See the [evidence ledger](evidence-ledger.md) and [validation record](validation-and-ai-use.md).
