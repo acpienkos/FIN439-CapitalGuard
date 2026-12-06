@@ -1,0 +1,50 @@
+{
+  "source": "purdue-review-retry-original.json",
+  "sha256": "33851455b6f985154d2c0b0e7086e6d7b805006f730262310b86cb3538dd3957",
+  "captured_utc": "2026-12-06T02:33:09.599384+00:00",
+  "model": "gemma4:26b-a4b",
+  "original_guard_error": "Expecting value: line 1 column 1 (char 0)",
+  "revised_prompt_used": false,
+  "replay_guard": "passed",
+  "validated": {
+    "events": [
+      {
+        "observations": [
+          {
+            "source": "OPENAI_TERMS",
+            "quote": "we agreed to purchase additional shares of Series C Preferred Stock",
+            "kind": "commitment"
+          },
+          {
+            "source": "OPENAI_Q2",
+            "quote": "In Q2 2026, we invested $13.7 billion of the Commitment Amount in Series C Preferred Stock.",
+            "kind": "in_period_payment"
+          },
+          {
+            "source": "OPENAI_SETTLEMENT",
+            "quote": "Subsequent to June 30, 2026, we invested the remaining $21.3 billion Commitment Amount",
+            "kind": "post_period_payment"
+          },
+          {
+            "source": "OPENAI_MDA",
+            "quote": "Subsequent to June 30, 2026, we funded the remaining Commitment Amount of $21.3 billion.",
+            "kind": "post_period_payment"
+          }
+        ],
+        "reconciliation": "The $21.3 billion post-period payment is stated in both Note 2 and MD&A; analyst must check the cash schedule to ensure this amount is not double counted.",
+        "needs_review": true
+      },
+      {
+        "observations": [
+          {
+            "source": "ISSUANCE",
+            "quote": "Subsequent to June 30, 2026, we issued $25.0 billion of U.S. Dollar-denominated Notes",
+            "kind": "financing_issuance"
+          }
+        ],
+        "reconciliation": "Verify timing of note proceeds relative to the OpenAI post-period payments in the cash schedule.",
+        "needs_review": true
+      }
+    ]
+  }
+}

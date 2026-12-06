@@ -299,6 +299,21 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate JSON field"):
             validate('```json\n{"events":[],"events":[]}\n```', self.sources)
 
+    def test_archived_second_response_and_approved_dispositions(self):
+        import hashlib
+        directory = ROOT / "docs" / "evidence"
+        for index in (1, 2):
+            original = (directory / f"purdue-original-{index}.json").read_bytes()
+            replay = json.loads((directory / f"purdue-replay-{index}.json").read_text(encoding="utf-8"))
+            self.assertEqual(hashlib.sha256(original).hexdigest(), replay["sha256"])
+            self.assertIsNone(json.loads(original)["validated"])
+        packet = json.loads((directory / "purdue-original-2.json").read_text(encoding="utf-8"))
+        packet["validated"] = validate(packet["raw_response"], self.sources)
+        assessment = json.loads((directory / "purdue-student-assessment.json").read_text(encoding="utf-8"))
+        disposition = aggregate_disposition(packet, self.sources, assessment["personal_dispositions"])
+        self.assertEqual(disposition, "cleared")
+        self.assertEqual(system_review(True, disposition)[0], "REVISE")
+
     def test_fence_does_not_bypass_economic_event_guard(self):
         events = self.fixture["events"]
         events[0]["observations"].extend(events.pop()["observations"])

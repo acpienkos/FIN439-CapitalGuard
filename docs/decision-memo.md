@@ -6,7 +6,7 @@ For education only. This is not investment advice.
 
 **Financial decision — retain 0% new direct Amazon exposure.** In the September 10, 2026 retrospective research case, the funding model projects a peak year-end cash-floor shortfall of $11.18 billion in FY2028 under the base financing schedule. FY2029 falls $3.97 billion below the floor. The model identifies three separate purchase blockers: funding, valuation and verified portfolio evidence. Clearing the funding veto alone would leave the other two.
 
-**System-use decision — revise before committee approval.** Approve continued analytical work and independent validation. The subsequent OpenAI cash payment has been reconciled by the student. Obtain the actual AI review and disposition, a human README-only launch and final student sign-off before asking for system approval.
+**System-use decision — revise before committee approval.** Approve continued analytical work and independent validation. The subsequent OpenAI cash payment has been reconciled by the student. The guarded replay and student AI assessment are documented. The debt issuance and OpenAI payment remain separate, with any direct funding link and precise sequence unverified. A human README-only launch and final student sign-off remain open.
 
 | Evidence | Decision implication |
 |---|---|

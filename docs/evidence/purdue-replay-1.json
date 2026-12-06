@@ -1,0 +1,9 @@
+{
+  "original_filename": "capitalguard-review.json",
+  "sha256": "d97b500da97ee7c4552f0b0267011a565af07c6939cf5e2a45ebdd753ce0aa7d",
+  "model": "gemma4:26b-a4b",
+  "original_captured_utc": "2026-12-06T02:25:21.267925+00:00",
+  "original_guard_error": "Expecting value: line 1 column 1 (char 0)",
+  "replay_guard_error": "Merged unrelated events or duplicated an economic event",
+  "technical_replay": "Unwrapped a single Markdown fence only. The sources were all in one group, including the distinct debt issuance. No new API call or change to response content."
+}

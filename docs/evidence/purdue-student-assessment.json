@@ -1,0 +1,28 @@
+{
+  "reviewer": "Andrew Pienkos",
+  "original_record": "purdue-original-2.json",
+  "validation_basis": "Local replay of the unaltered second API response",
+  "original_guard_error": "Expecting value: line 1 column 1 (char 0)",
+  "personal_dispositions": {
+    "openai_commitment": {
+      "disposition": "cleared",
+      "event": "openai_commitment",
+      "source_id": "OPENAI_SETTLEMENT",
+      "source_locator": "Amazon Q2 2026 Form 10-Q, Note 2, OpenAI, subsequent event",
+      "schedule_line": "FY2026 nonoperating investment cash use",
+      "notes": "The $21.3 billion subsequent payment is disclosed in both Note 2 and MD&A but represents a single transaction. My previous financial reconciliation confirms that the active funding schedule counts this payment only once. Retain the limitation regarding additional second-half investment activity.",
+      "recorded_utc": "2026-12-06T02:39:08.277348+00:00",
+      "student_label": "Accept and clear"
+    },
+    "july_debt": {
+      "disposition": "cleared",
+      "event": "july_debt",
+      "source_id": "ISSUANCE",
+      "source_locator": "Amazon Q2 2026 Form 10-Q, Note 5, Debt, subsequent issuance",
+      "schedule_line": "FY2026 net term debt and equity bridge",
+      "notes": "Keep the $25 billion debt issuance and $21.3 billion OpenAI investment as separate economic events. The disclosures do not establish a direct financing relationship or the exact sequence of these transactions. That relationship remains unverified and should not be assumed in the financial model.",
+      "recorded_utc": "2026-12-06T02:39:08.277396+00:00",
+      "student_label": "Accept with limitation"
+    }
+  }
+}

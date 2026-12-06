@@ -9,10 +9,10 @@ import streamlit as st
 
 from coursework import config, model
 from evidence_review import (
-    SYSTEM, aggregate_disposition, load_excerpts, personal_disposition, prompt, record, request_review,
+    SYSTEM, aggregate_disposition, load_excerpts, personal_disposition, prompt, record, request_review, validate,
 )
 from finance import (
-    BOUNDS, SCENARIOS, Drivers, allocate, corporate, decision_attribution, financing_sensitivity,
+    BOUNDS, ROOT, SCENARIOS, Drivers, allocate, corporate, decision_attribution, financing_sensitivity,
     known_answer, load_snapshot, system_review, visible_output,
 )
 
@@ -83,9 +83,23 @@ except (OSError, TypeError, ValueError, KeyError) as error:
     sources = {}
     source_error = str(error)
 
-review_packet = st.session_state.get("review_packet")
+archived_packet = None
+archived_judgments = {}
+archive_dir = ROOT / "docs" / "evidence"
+if sources:
+    try:
+        original = json.loads((archive_dir / "purdue-original-2.json").read_text(encoding="utf-8"))
+        assessment = json.loads((archive_dir / "purdue-student-assessment.json").read_text(encoding="utf-8"))
+        archived_packet = {**original, "validated": validate(original["raw_response"], sources),
+                           "original_guard_error": original["guard_error"], "guard_error": None}
+        archived_judgments = assessment["personal_dispositions"]
+    except (OSError, ValueError, TypeError, KeyError):
+        archived_packet = None
+
+using_archive = archived_packet is not None and "review_packet" not in st.session_state
+review_packet = archived_packet if using_archive else st.session_state.get("review_packet")
 valid_review = bool(sources and review_packet and review_packet["validated"] is not None)
-judgments = st.session_state.get("review_judgments", {})
+judgments = archived_judgments if using_archive else st.session_state.get("review_judgments", {})
 use_action, use_reason = system_review(
     valid_review,
     aggregate_disposition(review_packet, sources, judgments) if valid_review else None,
@@ -328,6 +342,12 @@ with evidence_tab:
                 st.rerun()
             st.warning("Enter the actual response and tool/model before validation.")
 
+    if using_archive:
+        st.info("Archived Purdue response: the original API record failed JSON parsing. The unchanged response passed a later local replay. The student dispositions below are recorded separately.")
+        for item in judgments.values():
+            st.write(f"**{item['student_label']} · {item['source_id']}**")
+            st.text(item["notes"])
+
     if review_packet:
         if valid_review:
             st.success("Schema, citation, cutoff and duplicate-event checks passed. Interpretations require independent review.")
@@ -357,7 +377,7 @@ with evidence_tab:
         if judgments:
             for item in judgments.values():
                 st.text(f"{item['source_id']} · {item['disposition']} · {item['schedule_line']}")
-        st.download_button("Download review record", json.dumps(
+        st.download_button("Download archived assessment" if using_archive else "Download review record", json.dumps(
             {**review_packet, "personal_dispositions": judgments}, indent=2, ensure_ascii=False,
         ), "capitalguard-review.json", mime="application/json")
     else:
