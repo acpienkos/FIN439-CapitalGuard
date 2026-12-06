@@ -1,0 +1,253 @@
+{
+  "issuer_contract": {
+    "issuer": "AMZN",
+    "as_of": "2026-09-10",
+    "currency": "USD",
+    "headroom_unit": "USD millions",
+    "model_version": "capitalguard-v1",
+    "scenario": "base",
+    "min_cash_headroom": 0.0,
+    "min_headroom_year": 2028,
+    "accounting_valid": true,
+    "funding_feasible": true,
+    "reference_price": 251.89,
+    "defensible_range_usd_per_share": null
+  },
+  "annual_usdm": [
+    {
+      "year": 2026,
+      "sales": 838068.0900000001,
+      "aws_sales": 177640.50000000003,
+      "gross_margin": 0.51,
+      "cash_capex": 220000,
+      "signed_fcff": -81023.63889353492,
+      "ending_cash": 33377.525626465096,
+      "cash_floor": 25000,
+      "cash_headroom": 8377.525626465096,
+      "revolver_headroom": 15000,
+      "net_term_debt": 89246,
+      "securities_sales": 0,
+      "revolver_draw": 0,
+      "revolver_balance": 0,
+      "fcff_gap": -2.9103830456733704e-11
+    },
+    {
+      "year": 2027,
+      "sales": 965180.7226000002,
+      "aws_sales": 236261.86500000005,
+      "gross_margin": 0.52,
+      "cash_capex": 230000.0,
+      "signed_fcff": -58587.10043367843,
+      "ending_cash": 25000.00000000001,
+      "cash_floor": 25000,
+      "cash_headroom": 1.0913936421275139e-11,
+      "revolver_headroom": 15000,
+      "net_term_debt": 25000,
+      "securities_sales": 29267.965129442033,
+      "revolver_draw": 0,
+      "revolver_balance": 0,
+      "fcff_gap": -6.548361852765083e-11
+    },
+    {
+      "year": 2028,
+      "sales": 1094698.7493120003,
+      "aws_sales": 302415.18720000004,
+      "gross_margin": 0.53,
+      "cash_capex": 220000.0,
+      "signed_fcff": -15054.067441408963,
+      "ending_cash": 24999.999999999985,
+      "cash_floor": 25000,
+      "cash_headroom": -1.4551915228366852e-11,
+      "revolver_headroom": 1324.7555209948696,
+      "net_term_debt": 0,
+      "securities_sales": 6951.034870557967,
+      "revolver_draw": 13675.24447900513,
+      "revolver_balance": 13675.24447900513,
+      "fcff_gap": 2.546585164964199e-11
+    },
+    {
+      "year": 2029,
+      "sales": 1222576.5052032007,
+      "aws_sales": 378018.98400000005,
+      "gross_margin": 0.535,
+      "cash_capex": 210000.0,
+      "signed_fcff": 25455.000966922173,
+      "ending_cash": 30287.785426894698,
+      "cash_floor": 25000,
+      "cash_headroom": 5287.785426894698,
+      "revolver_headroom": 15000.0,
+      "net_term_debt": 0,
+      "securities_sales": 0,
+      "revolver_draw": 0,
+      "revolver_balance": 0.0,
+      "fcff_gap": 2.546585164964199e-11
+    },
+    {
+      "year": 2030,
+      "sales": 1343648.8723042568,
+      "aws_sales": 457402.9706400001,
+      "gross_margin": 0.54,
+      "cash_capex": 200000.0,
+      "signed_fcff": 63673.16533644009,
+      "ending_cash": 88026.80488630649,
+      "cash_floor": 25000,
+      "cash_headroom": 63026.80488630649,
+      "revolver_headroom": 15000.0,
+      "net_term_debt": 0,
+      "securities_sales": 0,
+      "revolver_draw": 0,
+      "revolver_balance": 0.0,
+      "fcff_gap": 7.275957614183426e-12
+    }
+  ],
+  "drivers": {
+    "aws_growth_pp": 5,
+    "gross_margin_pp": 0,
+    "future_capex_pct": 0
+  },
+  "funding_errors": [],
+  "accounting_errors": [],
+  "financing_sensitivity": [
+    {
+      "case": "Selected policy and financing",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": 0.0,
+      "funding_feasible": true,
+      "accounting_valid": true
+    },
+    {
+      "case": "$15bn policy floor",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": 0.0,
+      "funding_feasible": true,
+      "accounting_valid": true
+    },
+    {
+      "case": "$35bn policy floor",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -8734.69929902926,
+      "funding_feasible": false,
+      "accounting_valid": true
+    },
+    {
+      "case": "No assumed FY2027 term issue",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -23226.227729005164,
+      "funding_feasible": false,
+      "accounting_valid": true
+    },
+    {
+      "case": "No modeled revolver draw",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -13675.244479005145,
+      "funding_feasible": false,
+      "accounting_valid": true
+    },
+    {
+      "case": "Neither FY2027 term issue nor revolver draws",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -37933.727729005164,
+      "funding_feasible": false,
+      "accounting_valid": true
+    }
+  ],
+  "valuation_core_diagnostic": {
+    "per_share": 51.04669210006425,
+    "wacc": 0.1167257986116932,
+    "terminal_growth": 0.025,
+    "pv_explicit": -29171.350849471433,
+    "pv_terminal": 666015.2353955081,
+    "enterprise_value": 636843.8845460367,
+    "terminal_dependence": 1.0458061254215634
+  },
+  "portfolio_case": {
+    "as_of": "2026-09-10",
+    "currency": "USD",
+    "balance": 100000,
+    "horizon_years": 5,
+    "cash_weight": 0.15,
+    "fund_amzn_weight": 0.04,
+    "amzn_stress_loss": 0.3,
+    "evidence_type": "synthetic_training"
+  },
+  "allocation": {
+    "eligible": false,
+    "gates": {
+      "Accounting reconciles": true,
+      "Projected corporate funding": true,
+      "Defensible range and margin of safety": false,
+      "Verified portfolio evidence": false,
+      "Five-year minimum horizon": true,
+      "Existing liquid reserve meets floor": true,
+      "Existing aggregate issuer exposure within cap": true,
+      "Room under portfolio limits": true
+    },
+    "limits": {
+      "Direct issuer cap": 0.05,
+      "Aggregate issuer cap less indirect exposure": 0.066,
+      "Cash reserve headroom": 0.04999999999999999,
+      "Direct issuer stress loss budget": 0.03333333333333333
+    },
+    "binding": [
+      "Direct issuer stress loss budget"
+    ],
+    "illustrative_ceiling": 0.03333333333333333,
+    "indirect_exposure": 0.034,
+    "margin_of_safety": null,
+    "at_ceiling": {
+      "cash_weight": 0.11666666666666667,
+      "direct_amzn": 0.03333333333333333,
+      "aggregate_amzn": 0.06733333333333333,
+      "direct_stress_loss": 0.01
+    },
+    "recommended_direct_ceiling": 0.0,
+    "financial_action": "Do not initiate direct Amazon exposure"
+  },
+  "decision_attribution": [
+    {
+      "decision_area": "Accounting",
+      "clears_gate": true,
+      "failed_checks": [],
+      "reopen_when": "Reconcile statement roll-forwards and both signed FCFF calculations."
+    },
+    {
+      "decision_area": "Issuer funding",
+      "clears_gate": true,
+      "failed_checks": [],
+      "reopen_when": "Reconcile financing and commitments. Require at least $0 headroom at every forecast year-end."
+    },
+    {
+      "decision_area": "Valuation",
+      "clears_gate": false,
+      "failed_checks": [
+        "Defensible range and margin of safety"
+      ],
+      "reopen_when": "Support a low valuation bound with an investable equity bridge, then test the decision-date price."
+    },
+    {
+      "decision_area": "Portfolio evidence",
+      "clears_gate": false,
+      "failed_checks": [
+        "Verified portfolio evidence"
+      ],
+      "reopen_when": "Verify fund holdings, indirect issuer exposure and accessible cash on the decision date."
+    },
+    {
+      "decision_area": "Mandate and sizing",
+      "clears_gate": true,
+      "failed_checks": [],
+      "reopen_when": "Confirm the horizon and preserve reserve, direct exposure, look-through and stress limits."
+    }
+  ],
+  "committee_use": [
+    "REVISE",
+    "Guarded filing evidence and personal review are pending."
+  ],
+  "published_case": {
+    "fcff_usd_bn": 54,
+    "enterprise_usd_bn": 918.0000000000001,
+    "equity_usd_bn": 908.0000000000001,
+    "expected_enterprise_usd_bn": 918,
+    "expected_equity_usd_bn": 908
+  }
+}

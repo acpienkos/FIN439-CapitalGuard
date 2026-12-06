@@ -1,0 +1,45 @@
+{
+  "prediction_commit": "1c34b3bb15e4ff1db9adc47e8fe700bb72197722",
+  "code_baseline": "1db920450ae6df89763811161e41ab9d760f6a3b",
+  "public_verification_utc": "2026-12-06T02:45:13.115700+00:00",
+  "locked_prediction_sha256": "2826fb7ef4b1f8d646f0a20f8d8bdeea7e0a484a0bd79fc019d20b1f0bd1eb6c",
+  "executor": "Codex operated the deterministic local model after explicit student authorization",
+  "method": "Fresh Git export of the published prediction commit; identical model path to the app's deterministic download. No credential or API request.",
+  "case": "base",
+  "runs": [
+    {
+      "file": "locked-before.json",
+      "started_utc": "2026-12-06T02:46:35.697964+00:00",
+      "finished_utc": "2026-12-06T02:46:35.701214+00:00",
+      "drivers": {
+        "aws_growth_pp": 0,
+        "gross_margin_pp": 0,
+        "future_capex_pct": 0
+      },
+      "sha256": "dc11d6f6e07237e8982204c3b1b48bea3df2baa8a2025864ffd4fc13c5185b8b"
+    },
+    {
+      "file": "locked-after.json",
+      "started_utc": "2026-12-06T02:46:35.701801+00:00",
+      "finished_utc": "2026-12-06T02:46:35.703968+00:00",
+      "drivers": {
+        "aws_growth_pp": 5,
+        "gross_margin_pp": 0,
+        "future_capex_pct": 0
+      },
+      "sha256": "d83880451321c0f8bb537d4ba1726b375b5f905d0751c8f5fd30694508e0c9cd"
+    },
+    {
+      "file": "locked-restored.json",
+      "started_utc": "2026-12-06T02:46:35.703998+00:00",
+      "finished_utc": "2026-12-06T02:46:35.715188+00:00",
+      "drivers": {
+        "aws_growth_pp": 0,
+        "gross_margin_pp": 0,
+        "future_capex_pct": 0
+      },
+      "sha256": "dc11d6f6e07237e8982204c3b1b48bea3df2baa8a2025864ffd4fc13c5185b8b"
+    }
+  ],
+  "restored_byte_identical": true
+}

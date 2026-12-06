@@ -42,11 +42,15 @@ The second genuine call at 02:33:09 UTC used the same model and the earlier prom
 
 **Student assessment.** The [recorded disposition](evidence/purdue-student-assessment.json) accepts and clears the OpenAI finding because Note 2 and MD&A describe one payment and the funding schedule counts it once. Additional second-half activity remains a limitation. The student accepts the debt finding with limitation: the notes and investment remain separate, and the filings do not establish an exact sequence or direct funding link. Clearing both source questions leaves the tool at **Revise** pending other validation and final sign-off. It does not change the draft 0% direct position. Retain the tool/model, UTC timestamp, exact system/user messages, raw response, guard disposition, source check, personal correction or supported acceptance, and effect on committee use. Use the documented manual route if the API fails. Store only reviewed, non-sensitive evidence in the grading bundle. [Purdue API documentation](https://docs.rcac.purdue.edu/services/genai/api/)
 
+## Locked Changed-Input validation
+
+The [completed record](locked-changed-input-record.md) provides the unchanged pre-run prediction permalink, timestamped baseline and changed outputs, byte-identical restoration, prediction assessment, and Andrew Pienkos's personal reflection. The +5 pp AWS growth case moves modeled funding from Fail (−$11.18bn) to Pass ($0.00bn headroom) and diagnostic DCF from $39.05 to $51.05. Overall eligibility remains Fail and new direct AMZN exposure remains 0%. The student recognized that the floor is fixed and a pass at the floor still depends on modeled borrowing. Neither final recommendation has been approved.
+
 ## Open evidence
 
 | Item | Status |
 |---|---|
-| Locked Changed-Input Record | Awaiting the student's AI-off prediction and published GitHub commit. The designated change and run have not occurred. [Protocol](locked-changed-input-workflow.md) |
+| Locked Changed-Input Record | Documented, including publicly verified pre-run prediction, Codex-operated deterministic execution under student authorization, restoration and student reflection. [Record](locked-changed-input-record.md) |
 | README-only independent human cold run | Pending. Record machine, exact commands, elapsed time, first failure, resolution and visible result. Existing development testing does not fulfill this item. |
 | Assumption approval and source sign-off | Seven classroom policies and the designated OpenAI source reconciliation approved. Final recommendation sign-off remains pending. |
 | Submission verification | Awaiting final rubric instructions, frozen manifest permalinks, recordings, corrected transcripts, access checks and Brightspace receipt. |
