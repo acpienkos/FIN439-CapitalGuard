@@ -26,9 +26,13 @@ Decision attribution groups the actual base blockers into issuer funding, valuat
 
 The student provided written [approval of all seven classroom financial policies](student-financial-assumptions.md), including stress testing each financing source and both together. The combined ordinary development sensitivity produced FY2028 headroom of **−$50.44bn**, with accounting checks passing and the funding threshold breached. All 30 ordinary tests passed against the updated visible output. The baseline, numerical policy thresholds and draft decisions remain unchanged. This sensitivity is separate from the designated Locked Changed-Input experiment. It does not document personal source reconciliation, an actual AI review or approval of either final recommendation.
 
+## Phase 5 student source adjudication
+
+The [student's approved record](student-source-reconciliation.md) preserves the preliminary filing review, the follow-up questions about the $39,767m historical outflow and bridge, and the student's approval of the $61,067m limited modeled amount and the $21,300m core cash deduction. An unused strategic asset helper was removed because the filing leaves conditional overlap risk. This is not a finding of an accounting error. The bridge rejects a nonzero add-on, and the original remains in Git history. The active base output remains unchanged.
+
 ## Material AI-use record
 
-On December 5, 2026, OpenAI Codex assisted with the project audit, architecture, financial integration, implementation, adversarial QA, visual inspection, decision attribution, evidence selection, development tests and preparation of student guides and rehearsal outlines. The specific model version was not exposed in this work session. Deterministic comparisons in the suite and the published training check constrain those contributions. Andrew Pienkos's personal financial reconciliation and challenge remain pending.
+On December 5, 2026, OpenAI Codex assisted with the project audit, architecture, financial integration, implementation, adversarial QA, visual inspection, decision attribution, evidence selection, development tests and preparation of student guides and rehearsal outlines. The specific model version was not exposed in this work session. Deterministic comparisons in the suite and the published training check constrain those contributions. Andrew Pienkos approved the [personal source reconciliation](student-source-reconciliation.md). The actual AI review and student challenge remain pending.
 
 The configured in-app route is Purdue GenAI Studio, with the actual model ID supplied by the API user. A review groups passages, explains cash-versus-commitment distinctions and surfaces possible double counts. Guards validate structure, source coverage, dated availability, exact quoted spans and duplicate economic events. Interpretation still requires a human check against the source and cash schedule. A guarded flag can defer committee review. No AI response changes the filing input ledger or selects trades.
 
@@ -40,5 +44,5 @@ The configured in-app route is Purdue GenAI Studio, with the actual model ID sup
 |---|---|
 | Locked Changed-Input Record | Awaiting the student's AI-off prediction and published GitHub commit. The designated change and run have not occurred. [Protocol](locked-changed-input-workflow.md) |
 | README-only independent human cold run | Pending. Record machine, exact commands, elapsed time, first failure, resolution and visible result. Existing development testing does not fulfill this item. |
-| Assumption approval and source sign-off | Seven classroom financial policies approved by the student. Personal filing reconciliation and final recommendation sign-off remain pending. |
+| Assumption approval and source sign-off | Seven classroom policies and the designated OpenAI source reconciliation approved. Final recommendation sign-off remains pending. |
 | Submission verification | Awaiting final rubric instructions, frozen manifest permalinks, recordings, corrected transcripts, access checks and Brightspace receipt. |

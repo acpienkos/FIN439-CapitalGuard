@@ -22,8 +22,6 @@ TERMINAL_G=.025
 # investments, not newly assumed growth spending. Future undisclosed purchases =0.
 NONOPERATING_INVESTMENTS=[39767+21300,0,0,0,0]
 NORMALIZATION_FTC=2500 # FY2025 Note1 named FTC settlement, removed from recurring forecast residual cost only
-STRATEGIC_ASSETS=dict(private_equity=122300,anthropic_notes=97900,
-                      equity_method=395,warrants=4300,subsequent_openai=21300)
 AWS_2025=128725
 ADVERTISING_2025=68635
 AWS_GROWTH=[.33,.28,.23,.20,.16]

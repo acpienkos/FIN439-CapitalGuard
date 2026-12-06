@@ -33,6 +33,10 @@ The [student's approval](student-financial-assumptions.md) covers classroom assu
 - A 20% margin of safety means price ≤ 80% of the low end of a defensible range. With the dated $251.89 reference this requires a low end of at least $314.87 after upward cent rounding. The engine uses unrounded values. Sensitivity and peer references cannot justify that range on their own.
 - The five-year horizon is a minimum case for considering direct equity. It cannot guarantee a positive outcome or substitute for loss tolerance. Negative headroom is a portfolio policy veto. Review the cash floor, committed financing assumption, source-dependent headroom and sample stress before adopting the threshold.
 
+## Approved source reconciliation
+
+The [student approved](student-source-reconciliation.md) the $61,067m known full-year model input: $39,767m in the relevant six-month investing cash outflow category plus the separately disclosed $21,300m payment after June 30. Additional second-half activity may be missing. The core equity bridge records the subsequent cash movement once and does not appraise the acquired strategic asset. The unused add-on was removed because of conditional overlap with the private investment category and unresolved asset and obligation measurement.
+
 ## Funding robustness and economics
 
 The modeled year-end headroom is ending cash after securities sales and permitted revolver flows less the policy floor. Changing the floor can change the timing of sales and borrowing, so each sensitivity reruns the financing waterfall. The floor is neither a covenant nor a legal insolvency test. Negative headroom can coexist with positive cash. It indicates less liquidity flexibility than this policy demands and can inform the willingness to take equity risk. A default conclusion would require scheduled obligations, accessible liquidity, covenant and collateral analysis, refinancing availability, and maturity-specific forecasts.

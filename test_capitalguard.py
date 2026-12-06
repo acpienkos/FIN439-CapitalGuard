@@ -106,6 +106,15 @@ class FinancialTests(unittest.TestCase):
         self.assertEqual(blocked_areas(funded), ["Valuation", "Portfolio evidence"])
         self.assertEqual(allocate(funded, snapshot)["recommended_direct_ceiling"], 0)
 
+    def test_core_bridge_refuses_unreconciled_strategic_assets(self):
+        from coursework import config, model
+        _, _, output = corporate()
+        valuation = output["valuation"]
+        flagged = {**config.BRIDGE, "nonoperating_assets": 21300}
+        with self.assertRaisesRegex(ValueError, "Unsupported strategic asset"):
+            model.equity_bridge(valuation["enterprise_value"], flagged)
+        self.assertEqual(model.equity_bridge(valuation["enterprise_value"])["per_share"], valuation["per_share"])
+
     def test_margin_of_safety_boundary(self):
         issuer, _, _ = corporate("high")
         issuer = replace(issuer, reference_price=80, defensible_range_usd_per_share=(100, 120))

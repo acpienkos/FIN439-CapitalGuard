@@ -127,6 +127,8 @@ def terminal(last,a,g):
 
 def equity_bridge(ev,inputs=None):
     b=dict(c.BRIDGE if inputs is None else inputs)
+    if b['nonoperating_assets'] != 0:
+        raise ValueError('Unsupported strategic asset supplement in core valuation')
     shares=b['common_shares']+b['incremental_dilutive_awards']
     if shares<=0 or not math.isfinite(shares):raise ValueError('Invalid diluted shares')
     adjustments=[('June30 cash and equivalents',b['cash']),('Known July debt proceeds',b.get('known_debt_issuance',0)),
@@ -139,25 +141,6 @@ def equity_bridge(ev,inputs=None):
                 equity_value=equity,diluted_shares=shares,per_share=equity/shares,
                 excluded_operating_lease_liability=b['operating_leases'],
                 basis='June30 balances plus disclosed July $25bn debt/cash and $21.3bn OpenAI payment; other intra-quarter changes unmodeled. July22 common shares plus Q2 incremental awards. Not exact September10 balances.')
-
-def strategic_bridge(ev):
-    """Report source-backed gross assets separately; do not invent a net appraisal.
-
-    The $21.3bn subsequent purchase is added to investments and deducted from cash
-    once, netting to zero before taxes. Tax cases are transparent bounds/proxies,
-    not claimed issuer tax liabilities or liquidation proceeds.
-    """
-    core=equity_bridge(ev)
-    gross=sum(c.STRATEGIC_ASSETS.values())
-    old_gross=gross-c.STRATEGIC_ASSETS['subsequent_openai']
-    cash_adjustment=0 # payment already deducted in core equity_bridge; never deduct twice
-    cases=[]
-    for label,haircut in [('No tax/liquidity haircut (gross carrying reference)',0),('22% of pre-existing gross assets haircut (conservative diagnostic)',.22)]:
-        equity=core['equity_value']+gross+cash_adjustment-old_gross*haircut
-        cases.append(dict(case=label,haircut=old_gross*haircut,equity_value=equity,per_share=equity/core['diluted_shares']))
-    return dict(components=c.STRATEGIC_ASSETS,gross_assets=gross,additional_cash_adjustment=cash_adjustment,
-                known_subsequent_payment_already_in_core=c.STRATEGIC_ASSETS['subsequent_openai'],
-                cases=cases,status='Carrying-value references only: net investment taxes, restrictions, correlated AWS exposure and exact-date changes not appraised. No comprehensive verified equity point value.')
 
 def dcf(cashflows,rate,g,terminal_fcff,times=None):
     if not all(math.isfinite(v) for v in cashflows+[rate,g,terminal_fcff]):raise ValueError('Nonfinite DCF input')
