@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 from coursework import model
 from evidence_review import ENDPOINT, aggregate_disposition, load_excerpts, personal_disposition, record, request_review, validate
-from finance import AS_OF, Drivers, ROOT, allocate, corporate, financing_sensitivity, known_answer, load_snapshot, system_review, visible_output
+from finance import AS_OF, Drivers, ROOT, allocate, corporate, decision_attribution, financing_sensitivity, known_answer, load_snapshot, system_review, visible_output
 
 
 def guard_fixture(sources):
@@ -93,6 +93,18 @@ class FinancialTests(unittest.TestCase):
         control = allocate(replace(contradiction, min_cash_headroom=0), snapshot)
         self.assertTrue(control["eligible"])
         self.assertAlmostEqual(control["recommended_direct_ceiling"], .01/.30)
+
+    def test_decision_attribution_identifies_independent_actual_evidence_blocks(self):
+        issuer, _, _ = corporate()
+        snapshot = load_snapshot()
+        def blocked_areas(case):
+            allocation = allocate(case, snapshot)
+            return [row["decision_area"] for row in decision_attribution(allocation) if not row["clears_gate"]]
+
+        self.assertEqual(blocked_areas(issuer), ["Issuer funding", "Valuation", "Portfolio evidence"])
+        funded = replace(issuer, min_cash_headroom=0, funding_feasible=True)
+        self.assertEqual(blocked_areas(funded), ["Valuation", "Portfolio evidence"])
+        self.assertEqual(allocate(funded, snapshot)["recommended_direct_ceiling"], 0)
 
     def test_margin_of_safety_boundary(self):
         issuer, _, _ = corporate("high")

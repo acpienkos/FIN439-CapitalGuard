@@ -207,6 +207,29 @@ def allocate(issuer, snapshot, mandate=Mandate()):
     }
 
 
+def decision_attribution(allocation):
+    """Group vetoes by decision purpose so overlapping mandate gates are counted once."""
+    groups = (
+        ("Accounting", ("Accounting reconciles",),
+         "Reconcile statement roll-forwards and both signed FCFF calculations."),
+        ("Issuer funding", ("Projected corporate funding",),
+         "Reconcile financing and commitments. Require at least $0 headroom at every forecast year-end."),
+        ("Valuation", ("Defensible range and margin of safety",),
+         "Support a low valuation bound with an investable equity bridge, then test the decision-date price."),
+        ("Portfolio evidence", ("Verified portfolio evidence",),
+         "Verify fund holdings, indirect issuer exposure and accessible cash on the decision date."),
+        ("Mandate and sizing", ("Five-year minimum horizon", "Existing liquid reserve meets floor",
+                                "Existing aggregate issuer exposure within cap", "Room under portfolio limits"),
+         "Confirm the horizon and preserve reserve, direct exposure, look-through and stress limits."),
+    )
+    gates = allocation["gates"]
+    return [
+        {"decision_area": name, "clears_gate": all(gates[key] for key in keys),
+         "failed_checks": [key for key in keys if not gates[key]], "reopen_when": remedy}
+        for name, keys, remedy in groups
+    ]
+
+
 def system_review(guard_valid=False, reviewer_disposition=None, model_flag=False):
     """Accepted interpretation advances review. Human reconciliation is still required."""
     if not guard_valid:
@@ -235,6 +258,7 @@ def known_answer():
 def visible_output(case="base", drivers=Drivers()):
     issuer, annual, result = corporate(case, drivers)
     snapshot = load_snapshot()
+    allocation = allocate(issuer, snapshot)
     valuation = result["valuation"]
     core_keys = ("per_share", "wacc", "terminal_growth", "pv_explicit", "pv_terminal",
                  "enterprise_value", "terminal_dependence")
@@ -243,7 +267,8 @@ def visible_output(case="base", drivers=Drivers()):
             "accounting_errors": result["accounting_errors"],
             "financing_sensitivity": financing_sensitivity(case, drivers),
             "valuation_core_diagnostic": {key: valuation[key] for key in core_keys} if valuation else None,
-            "portfolio_case": asdict(snapshot), "allocation": allocate(issuer, snapshot),
+            "portfolio_case": asdict(snapshot), "allocation": allocation,
+            "decision_attribution": decision_attribution(allocation),
             "committee_use": system_review(), "published_case": known_answer()}
 
 

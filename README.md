@@ -4,7 +4,7 @@ OpenAI Codex assisted with design, implementation and validation. Purdue GenAI S
 
 For education only. This is not investment advice.
 
-CapitalGuard links an Amazon financial forecast to a hypothetical long-term portfolio's direct-equity eligibility. This development snapshot recommends **no new direct Amazon position** and **revise before committee use**. At the September 10, 2026 retrospective cutoff, modeled base cash headroom reaches −$11.18 billion in FY2028. The core DCF, $39.05 per share against a dated $251.89 reference, is diagnostic. The portfolio holdings and stress are synthetic.
+CapitalGuard links an Amazon financial forecast to a hypothetical long-term portfolio's direct-equity eligibility. The decision view identifies which evidence gaps independently prevent a purchase. This development snapshot recommends **no new direct Amazon position** and **revise before committee use**. At the September 10, 2026 retrospective cutoff, modeled base cash headroom reaches −$11.18 billion in FY2028. The core DCF, $39.05 per share against a dated $251.89 reference, is diagnostic. The portfolio holdings and stress are synthetic.
 
 ## Launch on Windows
 
@@ -54,5 +54,6 @@ Personally reconcile the source before clicking the API button. Follow the [stud
 - `evidence_review.py` submits and validates filing-narrative interpretations.
 - `app.py` is the Streamlit interface and `test_capitalguard.py` verifies development behavior.
 - [Draft decision memo](docs/decision-memo.md) · [Validation and AI use](docs/validation-and-ai-use.md) · [Launch draft](docs/launch-post.md) · [Manifest](docs/submission-manifest.csv)
-- [Requirement compliance](docs/requirement-compliance.md) · [Project 1 feedback remediation](docs/project1-remediation.md) · [Adversarial review](docs/adversarial-review.md) · [Publication preflight](docs/publication-preflight.md)
+- [Student completion guide](docs/student-completion-guide.md) · [Video outlines](docs/video-outlines.md) · [Committee defense](docs/committee-defense.md)
+- [Three-perspective review](docs/phase3-adversarial-review.md) · [Requirement compliance](docs/requirement-compliance.md) · [Project 1 feedback remediation](docs/project1-remediation.md) · [Adversarial review](docs/adversarial-review.md) · [Publication preflight](docs/publication-preflight.md)
 - The [locked workflow](docs/locked-changed-input-workflow.md) awaits student prediction and GitHub confirmation. Ordinary development scenarios are separate from that record.

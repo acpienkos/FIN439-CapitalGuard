@@ -4,7 +4,7 @@ The [public capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blo
 
 | Official requirement | Repository surface | Existing evidence | Status | Outstanding action | Personal participation |
 |---|---|---|---|---|---|
-| Python web app, reproducible from README | `README.md`, `app.py`, `requirements-lock.txt` | Executed offline app, frozen output, clean export and automated launch checks | Development complete | Genuine uncoached README-only run and any fixes | Arrange human reviewer |
+| Python web app, reproducible from README | `README.md`, `app.py`, `requirements-lock.txt` | Executed offline app, frozen output, clean export and automated launch checks through Phase 3 | Development complete | Genuine uncoached README-only run and any fixes | Arrange human reviewer |
 | Reuse and repair coursework with material corporate-to-investment handoff | `coursework/`, `finance.corporate`, `finance.allocate` | Signed cash paths, inherited arithmetic, issuer contract and funding exclusion | Demonstrated | Personally defend cash/mandate policy and source conventions | Yes |
 | Load-bearing generative AI via Purdue or documented manual fallback | `evidence_review.request_review`, `validate`, `personal_disposition`, `finance.system_review` | Documented adapter, source/period guards, mocked failure, manual fixture, committee state transitions | Development complete | Run actual model and preserve tool, version, exact prompt, output, guard and human disposition | Yes |
 | Genuine challenge or correction to a real AI output | [AI review protocol](purdue-review.md) | Archived passages, custody procedure and test-only payloads | Pending | Check actual response against filing and document challenge, correction or reasoned disposition | Yes |
@@ -15,9 +15,9 @@ The [public capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blo
 | Opening AI/ownership and educational disclosures | `README.md`, app, memo, launch draft | Written disclosures present | Partial | Update after actual AI review; speak disclosures in each video | Yes |
 | Same frozen Markdown in GitHub and Brightspace | Memo, validation record, launch post | Draft source documents | Draft | Freeze and attach after genuine evidence is recorded | Submit and verify receipt |
 | Approximately 800-word launch draft | [Launch post](launch-post.md) | Complete development draft | Draft | Verify final numbers and disclosures | Approve |
-| Video 1 ≤6:00, face on camera, AI build and genuine checked output | [Manifest](submission-manifest.csv) | Placeholder row only | Pending | Record, caption and provide accessible YouTube link | Yes |
-| Video 2 ≤10:00, face on camera, technical ownership | [Manifest](submission-manifest.csv) | Placeholder row only | Pending | Trace the financial handoff, test and limitation on camera | Yes |
-| Video 3 ≤8:00, face on camera, open with live app, committee defense | [Manifest](submission-manifest.csv) | Placeholder row only | Pending | Record live demo, action, triggers and committee ask | Yes |
+| Video 1 ≤6:00, face on camera, AI build and genuine checked output | [Manifest](submission-manifest.csv) | Rehearsal outline only | Pending | Record, caption and provide accessible YouTube link | Yes |
+| Video 2 ≤10:00, face on camera, technical ownership | [Manifest](submission-manifest.csv) | Rehearsal outline only | Pending | Trace the financial handoff, test and limitation on camera | Yes |
+| Video 3 ≤8:00, face on camera, open with live app, committee defense | [Manifest](submission-manifest.csv) | Rehearsal outline only | Pending | Record live demo, action, triggers and committee ask | Yes |
 | Three corrected transcripts and timestamp indices | [Manifest](submission-manifest.csv) | Three placeholder rows | Pending | Correct actual terms, amounts and labels after recording | Verify actual words |
 | 14-row manifest, frozen file links, reviewer/video access | [Manifest](submission-manifest.csv) | Fourteen rows with open evidence and visibility status | Draft | Add GitHub permalinks, videos, durations and indices; verify access | Share access and verify receipt |
 | Research-evolution row and optional deployment | [Manifest](submission-manifest.csv) | Edition A/B private per public brief; local execution supported | Public brief satisfied | Verify any Brightspace-specific instruction | If conflicting guidance |

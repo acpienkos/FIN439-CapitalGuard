@@ -12,7 +12,7 @@ from evidence_review import (
     SYSTEM, aggregate_disposition, load_excerpts, personal_disposition, prompt, record, request_review,
 )
 from finance import (
-    BOUNDS, SCENARIOS, Drivers, allocate, corporate, financing_sensitivity,
+    BOUNDS, SCENARIOS, Drivers, allocate, corporate, decision_attribution, financing_sensitivity,
     known_answer, load_snapshot, system_review, visible_output,
 )
 
@@ -119,11 +119,15 @@ with committee:
     with right:
         st.subheader("Committee use")
         st.markdown(f"**{use_action.title()}** · {use_reason}")
-    if issuer.funding_feasible:
-        st.info("This modeled funding path clears its floor. A positive direct position also requires a defensible valuation range and verified portfolio evidence.")
+    attribution = decision_attribution(allocation)
+    blocked = [row for row in attribution if not row["clears_gate"]]
+    if blocked:
+        st.warning("Independent blockers · " + " · ".join(row["decision_area"] for row in blocked))
     else:
-        st.warning("The selected path breaches modeled funding limits. Its core DCF is diagnostic.")
-    st.caption("Historical corporate inputs feed a current model calculation. Synthetic portfolio assumptions support training only.")
+        st.info("The modeled case passes eligibility. Sizing and committee-use approval remain separate decisions.")
+    st.caption("Dated filing and price evidence feeds a model calculation. Policy limits are provisional and portfolio holdings are synthetic.")
+    with st.expander("How to read this decision"):
+        st.write("Corporate finance projects annual cash after modeled financing. Portfolio eligibility reads the weakest year against the funding rule, then tests valuation evidence and the portfolio mandate. Evidence & validation shows what still prevents approval of the system.")
     st.markdown("#### Reopen the review only after these checks clear")
     st.table([
         {"Metric": "Minimum projected cash headroom", "Threshold": "≥ $0 over the five modeled fiscal year-ends",
@@ -179,6 +183,11 @@ with corporate_tab:
         ], hide_index=True)
     st.subheader("Named scenarios at default driver settings")
     scenario_rows = []
+    case_drivers = {
+        "low": "Slower AWS, lower margin, higher capex",
+        "base": "Growth moderates, later capex tapers",
+        "high": "Same growth, higher margin, lower capex",
+    }
     for case in SCENARIOS:
         case_issuer, _, case_output = corporate(case)
         valuation = case_output["valuation"]
@@ -186,7 +195,7 @@ with corporate_tab:
             "Case": case.title(), "Minimum headroom ($bn)": round(case_issuer.min_cash_headroom/1000, 2),
             "Funding": "Pass" if case_issuer.funding_feasible else "Breach",
             "Core DCF ($/share)": round(valuation["per_share"], 2) if valuation else None,
-            "Causal assumptions": case_output["reason"],
+            "Causal assumptions": case_drivers[case],
         })
     st.dataframe(scenario_rows, hide_index=True)
     with st.expander("Sensitivity to the cash floor and financing access"):
@@ -235,11 +244,16 @@ with portfolio_tab:
         f'<small>{allocation["illustrative_ceiling"]:.2%} before evidence gates</small></section></div>',
         unsafe_allow_html=True,
     )
-    st.write(
-        f"The corporate engine passes {headroom_label} of FY{issuer.min_headroom_year} minimum headroom "
-        "to the portfolio engine using a dated contract denominated in USD millions. "
-        "Negative headroom blocks direct eligibility even if valuation looks favorable."
-    )
+    attribution_rows = decision_attribution(allocation)
+    blocker_rows = [
+        {"Decision area": row["decision_area"], "What to verify before reconsideration": row["reopen_when"]}
+        for row in attribution_rows if not row["clears_gate"]
+    ]
+    if blocker_rows:
+        st.table(blocker_rows)
+    else:
+        st.success("All modeled eligibility areas clear.")
+    st.caption("Each listed block can stop a direct purchase. Clearing one leaves the others in force.")
     with st.expander("All decision gates"):
         st.dataframe([{"Decision gate": name, "Verdict": "Pass" if ok else "Blocked"} for name, ok in allocation["gates"].items()],
                      hide_index=True, width="stretch")
@@ -273,6 +287,8 @@ with portfolio_tab:
                  alt.Tooltip("Illustrative position limit:Q", format=".2%")],
     ).properties(height=180), width="stretch")
     st.caption("Direct stress loss excludes indirect AMZN sensitivity and broader portfolio co-movements. Cash here is a synthetic reserve category. Actual settlement, access and fund look-through require verification.")
+    with st.expander("Why retain diversified exposure?"):
+        st.write("A broad fund can preserve participation in many issuers while limiting reliance on Amazon’s funding and valuation thesis. It can still hold Amazon, so the fund counts toward the aggregate issuer cap. A direct stake adds concentration and consumes cash reserve. This case does not compare actual funds, projected returns, or whether to sell an existing holding.")
     with st.expander("Project 2 historical comparator"):
         st.write("The October 20, 2026 homebuyer case used a $50,000 five-year down-payment mandate. Its 90% BIL / 10% VT modeled candidate did not clear live implementation review. That mandate and historical vendor snapshots are separate from CapitalGuard.")
 

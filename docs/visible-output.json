@@ -199,6 +199,44 @@
     "recommended_direct_ceiling": 0.0,
     "financial_action": "Do not initiate direct Amazon exposure"
   },
+  "decision_attribution": [
+    {
+      "decision_area": "Accounting",
+      "clears_gate": true,
+      "failed_checks": [],
+      "reopen_when": "Reconcile statement roll-forwards and both signed FCFF calculations."
+    },
+    {
+      "decision_area": "Issuer funding",
+      "clears_gate": false,
+      "failed_checks": [
+        "Projected corporate funding"
+      ],
+      "reopen_when": "Reconcile financing and commitments. Require at least $0 headroom at every forecast year-end."
+    },
+    {
+      "decision_area": "Valuation",
+      "clears_gate": false,
+      "failed_checks": [
+        "Defensible range and margin of safety"
+      ],
+      "reopen_when": "Support a low valuation bound with an investable equity bridge, then test the decision-date price."
+    },
+    {
+      "decision_area": "Portfolio evidence",
+      "clears_gate": false,
+      "failed_checks": [
+        "Verified portfolio evidence"
+      ],
+      "reopen_when": "Verify fund holdings, indirect issuer exposure and accessible cash on the decision date."
+    },
+    {
+      "decision_area": "Mandate and sizing",
+      "clears_gate": true,
+      "failed_checks": [],
+      "reopen_when": "Confirm the horizon and preserve reserve, direct exposure, look-through and stress limits."
+    }
+  ],
   "committee_use": [
     "REVISE",
     "Guarded filing evidence and personal review are pending."

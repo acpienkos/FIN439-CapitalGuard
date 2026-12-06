@@ -4,7 +4,7 @@ OpenAI Codex assisted with design, implementation and validation. Purdue GenAI S
 
 For education only. This is not investment advice.
 
-**Financial decision — retain 0% new direct Amazon exposure.** In the September 10, 2026 retrospective research case, the funding model projects a peak year-end cash-floor shortfall of $11.18 billion in FY2028 under the base financing schedule. FY2029 falls $3.97 billion below the floor. A favorable valuation screen would not overcome the funding veto.
+**Financial decision — retain 0% new direct Amazon exposure.** In the September 10, 2026 retrospective research case, the funding model projects a peak year-end cash-floor shortfall of $11.18 billion in FY2028 under the base financing schedule. FY2029 falls $3.97 billion below the floor. The model identifies three separate purchase blockers: funding, valuation and verified portfolio evidence. Clearing the funding veto alone would leave the other two.
 
 **System-use decision — revise before committee approval.** Approve continued analytical work and independent validation. Review the material cash flows against the filing, obtain the corrected AI evidence record and a human README-only launch, and confirm the hypothetical portfolio rationale before asking for system approval.
 
@@ -12,7 +12,7 @@ For education only. This is not investment advice.
 |---|---|
 | Signed cash flows reconcile. Only the named high case clears funding and it touches the floor. Base headroom is −$1.18bn at a $15bn floor and −$35.74bn without the assumed FY2027 term issue. | The base breach survives a lower reserve and worsens if market financing fails to materialize. The floor is a policy buffer and the forecast is sensitive to funding access. |
 | $39.05 per share core DCF against $251.89 dated price. Terminal PV is 111.2% of operating EV because early discounted FCFF is negative. | Core value excludes a complete strategic asset/tax appraisal. Walmart and Microsoft multiples differ in economic mix and reporting basis. No dependable investment range is established. |
-| Synthetic $100,000, five-year portfolio. 3.40% embedded AMZN. A 30% direct-price stress and 1% portfolio loss budget imply a 3.33% sizing ceiling. | 3.33% is the illustrative arithmetic ceiling. Corporate funding, valuation and portfolio-evidence gates keep the decision ceiling at 0%. |
+| Synthetic $100,000, five-year portfolio. 3.40% embedded AMZN. A 30% direct-price stress and 1% portfolio loss budget imply a 3.33% sizing ceiling. | 3.33% is the illustrative arithmetic ceiling. Corporate funding, valuation and portfolio-evidence gates keep the decision ceiling at 0%. The fund sleeve retains broad exposure with embedded Amazon risk. |
 
 **Committee ask.** Keep direct Amazon exposure at zero and authorize source reconciliation and independent validation. At the next quarterly filing, reconcile intervening funding disclosures and require minimum headroom ≥ $0 across five forecast year-ends. For any proposed allocation, use the decision-date close and latest filing for the price ≤ 80% of defensible downside test. Use decision-date holdings and liquidity for the ≥10% accessible reserve, ≤5% direct exposure, ≤10% aggregate exposure and ≤1% direct stress contribution tests. Policy choices are provisional and need student approval.
 

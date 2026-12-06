@@ -18,9 +18,13 @@ The deterministic base output is [visible-output.json](visible-output.json). It 
 - A hypothetical 503 exercises the API error path. The same guard accepts a labeled manual fixture. An unsupported payload cannot acquire a cited disposition. Mixed flags require separate source-linked dispositions; a qualifying unresolved item defers committee review while deterministic allocation is unchanged. The suite claims no external API success or student approval.
 - Headless Chrome rendered the actual offline views at 1440 × 1280 through Streamlit. All four views were visually inspected. The saved local screenshots are review aids and stay outside the submission Git tree.
 
+## Phase 3 development verification
+
+Decision attribution groups the actual base blockers into issuer funding, valuation and portfolio evidence. A new regression test clears funding in an isolated fixture and verifies that the other two blockers and the 0% allocation remain. The earlier contradiction and positive-control tests isolate the effect of funding with the other gates satisfied. These checks are distinct from the designated locked experiment. See the [Phase 3 suite](phase3-tests.txt) and [three-perspective review](phase3-adversarial-review.md).
+
 ## Material AI-use record
 
-On December 5, 2026, OpenAI Codex assisted with the project audit, architecture, financial integration, implementation, adversarial QA, visual inspection, evidence selection, development tests and document drafting. The specific model version was not exposed in this work session. Deterministic comparisons in the suite and the published training check constrain those contributions. Andrew Pienkos's personal financial reconciliation and challenge remain pending.
+On December 5, 2026, OpenAI Codex assisted with the project audit, architecture, financial integration, implementation, adversarial QA, visual inspection, decision attribution, evidence selection, development tests and preparation of student guides and rehearsal outlines. The specific model version was not exposed in this work session. Deterministic comparisons in the suite and the published training check constrain those contributions. Andrew Pienkos's personal financial reconciliation and challenge remain pending.
 
 The configured in-app route is Purdue GenAI Studio, with the actual model ID supplied by the API user. A review groups passages, explains cash-versus-commitment distinctions and surfaces possible double counts. Guards validate structure, source coverage, dated availability, exact quoted spans and duplicate economic events. Interpretation still requires a human check against the source and cash schedule. A guarded flag can defer committee review. No AI response changes the filing input ledger or selects trades.
 
