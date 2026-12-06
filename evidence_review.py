@@ -1,6 +1,7 @@
 """Purdue GenAI Studio evidence interpretation with a shared API/manual guard."""
 import json
 import os
+import re
 from datetime import date, datetime, timezone
 from hashlib import sha256
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -56,9 +57,9 @@ def prompt(sources):
         f"Decision cutoff {AS_OF}. Group excerpts by economic event. For each group, distinguish "
         "original obligations, cash already included in first-half investing, later settlement, "
         "and new financing. Identify overlaps that would double count costs or proceeds. "
-        "Every source must appear exactly once. Use short exact quotations. "
+        "Every source must appear exactly once. Keep debt issuance separate from an equity investment except where an excerpt explicitly identifies a shared transaction. A common reporting date alone does not establish a shared event. Use short exact quotations. "
         "In reconciliation, explain what the analyst must check in the cash schedule. "
-        "Use only the terms below. Do not propose bookings, valuations, or trades.\n"
+        "Use only the terms below. Do not propose bookings, valuations, or trades. Return one JSON object without Markdown fences or surrounding prose.\n"
         'Schema: {"events":[{"observations":[{"source":"ID","quote":"exact phrase",'
         '"kind":"commitment|in_period_payment|post_period_payment|financing_issuance|unclear"}],'
         '"reconciliation":"brief analysis","needs_review":true}]}\n'
@@ -69,7 +70,9 @@ def prompt(sources):
 def validate(raw, sources):
     if not isinstance(raw, str) or len(raw) > MAX_REPLY:
         raise ValueError("Review content missing or too large")
-    result = json.loads(raw, object_pairs_hook=unique_object)
+    # Unwrap one complete fenced block; never extract JSON from narrative or edit its contents.
+    fenced = re.fullmatch(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n```", raw.strip(), re.IGNORECASE | re.DOTALL)
+    result = json.loads(fenced[1] if fenced else raw, object_pairs_hook=unique_object)
     if not isinstance(result, dict) or set(result) != {"events"} or not isinstance(result["events"], list):
         raise ValueError("Expected a JSON object with an events list")
     used_sources = set()

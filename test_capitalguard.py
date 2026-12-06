@@ -288,6 +288,24 @@ class EvidenceTests(unittest.TestCase):
         both["july_debt"]["disposition"] = "reconcile"
         self.assertEqual(aggregate_disposition(packet, self.sources, both), "reconcile")
 
+    def test_single_json_fence_preserves_raw_response_and_checks(self):
+        plain = json.dumps(self.fixture)
+        fenced = " ```json\r\n" + plain + "\r\n``` "
+        admitted = record(fenced, self.sources, "test manual route", "development fixture")
+        self.assertEqual(admitted["raw_response"], fenced)
+        self.assertEqual(admitted["validated"], self.fixture)
+        with self.assertRaises(ValueError):
+            validate("Here is the response:\n" + fenced, self.sources)
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON field"):
+            validate('```json\n{"events":[],"events":[]}\n```', self.sources)
+
+    def test_fence_does_not_bypass_economic_event_guard(self):
+        events = self.fixture["events"]
+        events[0]["observations"].extend(events.pop()["observations"])
+        fenced = "```json\n" + json.dumps(self.fixture) + "\n```"
+        with self.assertRaisesRegex(ValueError, "Merged unrelated events"):
+            validate(fenced, self.sources)
+
     def test_duplicate_keys_and_unsupported_timing(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             validate('{"events":[],"events":[]}', self.sources)
