@@ -300,6 +300,32 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(system_review(True, "cleared", model_flag=True)[0], "REVISE")
 
 
+class SubmissionPreflightTests(unittest.TestCase):
+    def test_required_repository_and_frozen_links(self):
+        from tools.check_submission import acceptable_link
+        root = "https://github.com/acpienkos/FIN439-CapitalGuard"
+        self.assertTrue(acceptable_link("Repository", root))
+        self.assertTrue(acceptable_link("Decision memo", f"{root}/blob/{'a' * 40}/docs/decision-memo.md"))
+        self.assertFalse(acceptable_link("Decision memo", f"{root}/blob/main/docs/decision-memo.md"))
+        self.assertFalse(acceptable_link("Repository", root + "?token=test"))
+        self.assertFalse(acceptable_link("Repository", root.replace("github.com", "example.com")))
+
+    def test_video_links_and_actual_duration_format(self):
+        from tools.check_submission import acceptable_link, elapsed_seconds
+        self.assertTrue(acceptable_link("Video 1", "https://youtu.be/abcdefgh123"))
+        self.assertTrue(acceptable_link("Video 2", "https://www.youtube.com/watch?v=abcdefgh123"))
+        self.assertFalse(acceptable_link("Video 3", "https://www.youtube.com/watch?v=abcdefgh123&extra=1"))
+        self.assertEqual(elapsed_seconds("6:00"), 360)
+        self.assertIsNone(elapsed_seconds("Max 6:00"))
+        self.assertIsNone(elapsed_seconds("6:60"))
+
+    def test_manifest_uses_the_complete_official_shape(self):
+        import csv
+        from tools.check_submission import MANIFEST_ROWS
+        with (ROOT / "docs/submission-manifest.csv").open(encoding="utf-8", newline="") as source:
+            self.assertEqual(tuple(row["item"] for row in csv.DictReader(source)), MANIFEST_ROWS)
+
+
 class DashboardTests(unittest.TestCase):
     def test_app_interaction_reset_and_visible_decision(self):
         from streamlit.testing.v1 import AppTest
