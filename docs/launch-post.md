@@ -1,37 +1,39 @@
 # CapitalGuard — When a promising stock still fails the portfolio test
 
-*Launch draft*
+*Substack-ready launch-post draft. Publishing is optional.*
 
-OpenAI Codex assisted with design, implementation and validation. Purdue GenAI Studio is the configured filing review service. Andrew Pienkos owns the final analysis and decision after personal review.
+OpenAI Codex assisted with design, implementation, testing and drafting. Purdue GenAI Studio’s gemma4:26b-a4b reviewed selected Amazon filing language. I checked the financial sources and made the final decisions myself. This is educational work, not investment advice.
 
-For education only. This is not investment advice.
+A company can look attractive in isolation and still be a poor addition to a particular portfolio. CapitalGuard joins corporate funding analysis to a hypothetical investor’s eligibility rules so the committee can see where the evidence stops supporting a trade. It reuses and repairs work from my corporate finance and investment management projects rather than creating an unrelated third application.
 
-A compelling equity story can get a security onto a research list. It takes a different set of answers to get it into a portfolio. Can the company fund the operating plan behind that story? Is the valuation evidence strong enough to support a purchase range? How much exposure does the investor already own through a fund? What would a loss on the position do to the portfolio? CapitalGuard puts those questions on a single decision path.
+## The company has to fund the plan
 
-## Start with cash
+The case uses a September 10, 2026 retrospective cutoff and a five-year forecast. In the base schedule, modeled year-end cash falls $11.18 billion below the policy floor in FY2028 and $3.97 billion below it in FY2029. This is a modeled funding shortfall under stated assumptions. It is not a default prediction, a finding that Amazon cannot pay obligations, or an estimate of intra-year liquidity.
 
-The demonstration revisits Amazon using a September 10, 2026 retrospective decision cutoff. The forecasting engine follows revenue, margins, working capital, capital spending and financing through five fiscal years. An analyst can compare three named scenarios or adjust AWS growth, gross margin and future cash capex. The dashboard shows when cash falls below the modeled operating floor and makes the assumptions behind each scenario visible.
+The forecast assumes a $25 billion term issue in 2027 and $15 billion of revolver availability. Those are modeled capacities, not guaranteed funding. The combined ordinary stress that removes both financing sources deepens the FY2028 shortfall to $50.44 billion. The model makes the dependence visible, but cannot tell whether markets or lenders will provide funds on those terms.
 
-In the inherited base scenario, FY2028 year-end cash is projected to fall $11.18 billion below the modeled floor. That gap depends on the forecast, the analyst's operating cash buffer and access to financing. Lowering the modeled cash floor to $15 billion narrows the gap to $1.18 billion. Removing the assumed FY2027 term issuance widens it to $35.74 billion. Removing both that issuance and modeled revolver draws widens it to $50.44 billion. None of these scenarios establishes actual distress or predicts default. It still matters to a committee deciding whether an analyst has justified purchasing the equity under this policy. By connecting the gap directly to portfolio eligibility, the application shows where an assumption about corporate finance becomes a constraint on an investment decision.
+The $25 billion cash level is a student-approved policy buffer, not an estimate of Amazon’s cash needs. In the separate AWS sensitivity, five percentage points of additional growth moves funding to exactly zero headroom; the case still draws $13.68 billion on the modeled revolver in FY2028. Funding clears its gate without a cushion, but that does not decide whether the shares belong in the portfolio.
 
-## Understand what the valuation is measuring
+## The valuation is evidence, not an answer
 
-The core DCF comes to $39.05 per share against a historical reference price of $251.89. That comparison raises a question about scope. The core calculation does not contain a complete net appraisal of strategic assets and related claims. Terminal cash flow also accounts for more than 100% of operating enterprise value, because the explicit forecast cash flows have a negative present value. That arithmetic makes the transition to mature reinvestment particularly important.
+The $39.05 core DCF versus a dated $251.89 reference is diagnostic, not a full appraisal or defensible range. Terminal value is 111.2% of operating enterprise value because discounted explicit-period free cash flows are negative. That makes long-run margins and reinvestment especially consequential. Walmart and Microsoft add context, but their business mix differs.
 
-Microsoft and Walmart provide useful comparison points from different parts of Amazon’s business. Their multiples reflect different business mixes, accounting periods and profitability. CapitalGuard displays those references alongside the DCF so the analyst can ask what drives the disagreement. The demonstration leaves the investable range unresolved.
+I reconciled $39.767 billion of relevant investing outflows through June 30 with the separately disclosed $21.300 billion subsequent OpenAI payment. The model’s $61.067 billion is known inputs, not complete full-year investment spending. I approved one cash deduction and excluded a separate strategic-asset value because accounting recognition and overlap were not independently established.
 
-## Price the risk in portfolio terms
+## A portfolio rule can stop an attractive story
 
-I approved the hypothetical $100,000 portfolio, five-year minimum and cash-funded direct sleeve as classroom policies. The holdings and stress are illustrative. The case holds a synthetic 85% broad-fund sleeve with 4% Amazon exposure inside the fund, implying 3.40% embedded exposure in the entire portfolio. That existing exposure counts toward the aggregate cap. The cash reserve also limits how much the portfolio can add.
+The hypothetical $100,000 portfolio has a five-year minimum, 15% initial cash and an 85% synthetic diversified-fund holding. An assumed 4% Amazon weight in that fund implies 3.40% indirect portfolio exposure; it is not verified holdings. The mandate sets a 5% direct cap, 10% aggregate cap, 10% reserve, no borrowing or shorting, and a 1% direct-position loss budget under a 30% price stress.
 
-At a 30% assumed Amazon decline, a 5% direct weight would cost 1.5% of portfolio value on that position alone. Dividing the 1% direct loss budget by the stress produces an illustrative maximum of 3.33%. The modeled decision still allows zero direct exposure because the funding and valuation gates fail and the portfolio evidence is synthetic. The lesson transfers to other issuers. A sizing calculation only becomes actionable after the inputs and policy conditions clear review.
+The 1% budget divided by the 30% stress gives a 3.33% arithmetic ceiling, not a recommended allocation. A diversified fund retains broad exposure without adding direct single-name concentration, but actual look-through needs verification. Funding, valuation and portfolio-evidence gates leave new direct exposure at zero.
 
-## Give the analyst something concrete to verify
+## Let AI inspect the filing narrative, then check it
 
-Filings often describe the same event in several places. A contractual commitment, a payment before quarter-end and a payment after quarter-end can affect the funding schedule differently. CapitalGuard asks a generative model to connect dated passages, quote the relevant language and identify where an analyst could double-count an amount. The application validates those citations and flags duplicate events, and the analyst records a disposition against the source. A flagged issue can defer committee use. Financial inputs and allocation limits remain governed by the source ledger and deterministic checks.
+The Purdue feature interprets dated filing passages and groups statements that may describe one event. Code verifies source IDs, dates, quotations, required fields and duplicate-event signals, but cannot reliably infer transaction identity from prose alone. A person checks the result against the filing and cash schedule. AI cannot set inputs, clear funding or select a trade.
 
-The validation approach includes an external teaching case and a deliberate contradiction. The DCF reproduces the hand-calculated Exxon enterprise and equity values from published classroom inputs. A fictional attractive valuation paired with negative cash headroom shows that the portfolio gate actually blocks the trade. Readers can run the application offline and inspect the executed case before deciding how much weight to give it.
+The first genuine response was fenced in Markdown and failed JSON parsing. On replay, a substantive guard caught its grouping of debt issuance with the OpenAI investment. A narrow parser fix allowed the unchanged response to be checked; the event grouping remained invalid. I accepted that the OpenAI disclosures describe one payment, while later investment activity remains unknown. I accepted the debt finding with a limitation: timing and a direct funding link are not established. Both originals, replays, guard results and my dispositions are preserved.
 
-## Give the committee two decisions
+## Two decisions, and what would change them
 
-The working financial recommendation is to leave direct Amazon exposure at zero and reopen the question after financing, valuation and portfolio evidence improve. The separate system-use recommendation is to revise before approval. A credible committee tool should make that distinction visible. The underwriting question is whether the evidence clears the portfolio policy. The governance question is whether someone else can reproduce the analysis, challenge it and understand when it fails. Both need a defensible answer before the committee relies on the result.
+I approved separate recommendations: **0% new direct Amazon exposure** and **Revise before committee use**. Reconsider the financial action only after sourced five-year headroom is at least zero in every year, financing is supported, a defensible low value exists with decision-date price no more than 80% of it, and verified holdings meet the approved liquidity, exposure and stress limits. All conditions must pass together.
+
+The system remains for education and analysis, not live committee authority. The independent README-only cold run is outstanding; holdings are synthetic, valuation diagnostic and financing assumed. A reviewer must reproduce the base case without coaching, material discrepancies must be resolved and live-use evidence gaps closed before system approval is considered.

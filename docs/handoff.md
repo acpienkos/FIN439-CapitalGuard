@@ -1,27 +1,42 @@
 # CapitalGuard handoff
 
-## Baseline and launch
+## Repository and current decision
 
-- Local repository: `Documents/Codex/CapitalGuard` under the Windows user's Documents folder. Historical development checkpoint `dc26883`. Run `git log -1 --oneline` to identify the exact later completion-kit baseline, and `git remote -v` to verify publication. The intended repository is `acpienkos/FIN439-CapitalGuard`. Only treat it as published after verifying GitHub and the exact commit. The local record, when available, is `completion-workspace/publication-verification.md`.
-- Use standard Windows x64 Python 3.13 from the repository root.
+- Public repository: https://github.com/acpienkos/FIN439-CapitalGuard. The current verified commit is the latest `main` on GitHub; run `git rev-parse HEAD` and `git ls-remote origin refs/heads/main` to confirm the exact synchronized hash.
+- Local repository: `%USERPROFILE%\Documents\Codex\CapitalGuard`. Previous Project 1 and Project 2 submissions were not modified.
+- Approved recommendations: **0% new direct AMZN exposure** and **Revise before committee use**. The student personally approved both. The independent README-only cold run, actual videos/transcripts, final manifest completion and Brightspace receipt remain outstanding.
+- Do not make another Purdue API request or rerun the designated Locked Changed-Input experiment. Its prediction and full record are published and preserved.
+
+## Launch and ordinary checks
+
+From repository root in PowerShell:
 
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+.\tools\capstone.ps1 test
 ```
 
-Open http://127.0.0.1:8501. The deterministic baseline runs offline after dependency installation. Use the [operational checklist](operational-checklist.md) for helper commands.
+Open http://127.0.0.1:8501. The offline case requires no key. The recorded final development suite is [phase-final-tests.txt](phase-final-tests.txt). `./tools/capstone.ps1 status` and `links` are expected to report open video/transcript/submission rows until genuine evidence is added.
 
-## Finance and architecture
+## Financial facts and architecture
 
-- September 10, 2026 retrospective cutoff. Minimum base issuer headroom **−$11.18bn in FY2028** against a provisional **$25bn** floor. **$39.05** core DCF against **$251.89** dated reference and **111.2%** terminal PV / operating EV. The DCF is diagnostic and no investable whole-company range is established.
-- Synthetic training portfolio. **3.40%** embedded AMZN, **3.33%** arithmetic direct sizing ceiling under the stress budget, **0%** new direct exposure recommended. The draft governance action is **revise**. Funding, valuation and portfolio evidence are separate purchase vetoes.
-- `coursework/model.py` and `statements.py` build signed forecasts and financing. `finance.corporate` passes dated issuer evidence to `finance.allocate`; `decision_attribution` reports vetoes. `evidence_review.request_review`, `validate`, `personal_disposition` and `aggregate_disposition` implement the guarded review route. `app.py` presents four views and exports evidence.
+- Historical cutoff: September 10, 2026. Base modeled funding headroom is **−$11.18bn in FY2028**; FY2029 is **−$3.97bn** against the hypothetical $25bn floor. The +5pp AWS test passes the funding gate at **$0.00bn** headroom but retains a modeled FY2028 revolver draw; overall investment eligibility remains Fail.
+- Diagnostic core DCF: **$39.05/share** versus a dated **$251.89** reference; terminal PV is **111.2%** of operating EV. No defensible full equity range is established. The portfolio is synthetic with 3.40% indirect AMZN exposure and a 3.33% illustrative direct stress ceiling; actual holdings are not verified.
+- The student reconciled $39.767bn of relevant investing outflow through June 30 plus one $21.300bn subsequent OpenAI payment = $61.067bn known modeled inputs, not complete full-year activity. Cash is deducted once; uncertain strategic asset add-on remains quarantined.
+- `coursework/model.py` and `statements.py` produce signed forecasts and financing. `finance.py` passes typed issuer evidence to portfolio eligibility. `evidence_review.py` implements guarded Purdue narrative review; actual responses/replays and student dispositions live in `docs/evidence/`.
 
-## Evidence and next actions
+## Completed work
 
-- [Phase 4 preflight](phase4-preflight.md): 30 automated passes on the completion-kit source and verification of the locked Windows dependencies. [Phase 3 verification](phase3-tests.txt) documents the preceding financial baseline. The public Exxon known-answer check and explicit fictional funding contradiction were executed. The actual human cold run remains separate.
-- [Visible output](visible-output.json), [memo](decision-memo.md), [validation](validation-and-ai-use.md), [launch draft](launch-post.md), [manifest](submission-manifest.csv), [requirement matrix](requirement-compliance.md).
-- Follow the [student guide](student-completion-guide.md) and [operational checklist](operational-checklist.md). Book the reviewer now. Obtain personal source reconciliation and approval, genuine Purdue review and student challenge, prepublished AI-off prediction and subsequent actual runs, independent human cold run, then recordings and corrected transcripts. Finish the manifest and verify the Brightspace receipt.
-- Never author, suggest or prematurely execute the locked prediction or designated experiment. Do not fabricate student decisions, AI output, human evidence or transcripts. Do not commit credentials or the local completion workspace. Use the public course brief and obtain the authoritative Brightspace instructions for any conflicting detail.
+The actual AI review and human dispositions, source reconciliation, seven policy approvals, final recommendation approvals, publicly committed prediction, authorized locked experiment and student reflection are documented in the validation record and [locked record](locked-changed-input-record.md). The latest ordinary suite passed 34 tests. No test log is a human cold run.
+
+## Exact next steps
+
+1. Send [cold-run request](cold-run-request.md) with only the public README to an independent person. Preserve their real observations using the blank `docs/evidence-templates/human-cold-run.md`; publish a completed record only after they perform the run.
+2. Record the three face-on-camera videos using [speaking scripts and screen cues](video-speaking-scripts.md) and the [outlines](video-outlines.md): targets 5:20 / 8:45 / 6:40; hard limits 6 / 10 / 8 minutes; Video 3 opens with the live app.
+3. Upload actual recordings Public or Unlisted with captions. Correct actual transcripts to `docs/transcript-video-1.txt`, `-2.txt`, and `-3.txt`. Scripts are not transcripts.
+4. Fill actual YouTube URLs, durations, timestamp indices, signed-out access and frozen commit in `docs/submission-manifest.csv`. Run `./tools/capstone.ps1 status` and `links`; manually play the videos and review captions.
+5. In Brightspace’s official FIN 43900 Capstone final assignment, attach the same frozen `docs/decision-memo.md` and `docs/validation-and-ai-use.md`, plus required launch post/manifest/transcripts and links. Verify each item and save the real submission receipt. Check Brightspace for exact assignment fields/deadline.
+
+The chronological [final student checklist](final-student-submission-checklist.md) is the authoritative local workflow. The decision memo, requirement matrix and Project 1 remediation matrix explain the financial conditions and completed criteria. Keep hypothetical policy separate from historical facts, and never present the synthetic portfolio as verified holdings.

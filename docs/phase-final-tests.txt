@@ -1,0 +1,66 @@
+test_app_interaction_reset_and_visible_decision (test_capitalguard.DashboardTests.test_app_interaction_reset_and_visible_decision) ... 2026-12-05 22:17:42.989 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-05 22:17:43.185 DEBUG   streamlit.runtime.scriptrunner.script_runner: Running script
+2026-12-05 22:17:43.186 DEBUG   streamlit.runtime.media_file_manager: Disconnecting files for session with ID test session id
+2026-12-05 22:17:43.186 DEBUG   streamlit.runtime.media_file_manager: Sessions still active: dict_keys([])
+2026-12-05 22:17:43.186 DEBUG   streamlit.runtime.media_file_manager: Files: 0; Sessions with files: 0
+2026-12-05 22:17:44.450 DEBUG   streamlit.runtime.memory_media_file_storage: Adding media file 1ace5c44a588371e64ea179a3e038496
+2026-12-05 22:17:44.453 DEBUG   streamlit.runtime.memory_media_file_storage: Adding media file cd5f4644e1996ce0b6c1a1eee5aaaec7
+2026-12-05 22:17:44.458 DEBUG   streamlit.runtime.media_file_manager: Removing orphaned files...
+2026-12-05 22:17:44.458 DEBUG   streamlit.runtime.media_file_manager: Removing orphaned deferred callables...
+2026-12-05 22:17:44.463 DEBUG   streamlit.runtime.scriptrunner.script_runner: Beginning script thread
+2026-12-05 22:17:44.464 DEBUG   streamlit.runtime.scriptrunner.script_runner: Running script
+2026-12-05 22:17:44.464 DEBUG   streamlit.runtime.media_file_manager: Disconnecting files for session with ID test session id
+2026-12-05 22:17:44.464 DEBUG   streamlit.runtime.media_file_manager: Sessions still active: dict_keys([])
+2026-12-05 22:17:44.464 DEBUG   streamlit.runtime.media_file_manager: Files: 0; Sessions with files: 0
+2026-12-05 22:17:44.514 DEBUG   streamlit.runtime.memory_media_file_storage: Adding media file 1ace5c44a588371e64ea179a3e038496
+2026-12-05 22:17:44.517 DEBUG   streamlit.runtime.memory_media_file_storage: Adding media file b259aa80da53e6e67f470ba26728e11a
+2026-12-05 22:17:44.518 DEBUG   streamlit.runtime.media_file_manager: Removing orphaned files...
+2026-12-05 22:17:44.518 DEBUG   streamlit.runtime.media_file_manager: Removing orphaned deferred callables...
+2026-12-05 22:17:44.526 DEBUG   streamlit.runtime.scriptrunner.script_runner: Beginning script thread
+2026-12-05 22:17:44.526 DEBUG   streamlit.runtime.scriptrunner.script_runner: Running script
+2026-12-05 22:17:44.526 DEBUG   streamlit.runtime.media_file_manager: Disconnecting files for session with ID test session id
+2026-12-05 22:17:44.526 DEBUG   streamlit.runtime.media_file_manager: Sessions still active: dict_keys([])
+2026-12-05 22:17:44.526 DEBUG   streamlit.runtime.media_file_manager: Files: 0; Sessions with files: 0
+2026-12-05 22:17:44.579 DEBUG   streamlit.runtime.memory_media_file_storage: Adding media file 1ace5c44a588371e64ea179a3e038496
+2026-12-05 22:17:44.582 DEBUG   streamlit.runtime.memory_media_file_storage: Adding media file cd5f4644e1996ce0b6c1a1eee5aaaec7
+2026-12-05 22:17:44.582 DEBUG   streamlit.runtime.media_file_manager: Removing orphaned files...
+2026-12-05 22:17:44.582 DEBUG   streamlit.runtime.media_file_manager: Removing orphaned deferred callables...
+ok
+test_admitted_finding_changes_review_state_without_allocation_override (test_capitalguard.EvidenceTests.test_admitted_finding_changes_review_state_without_allocation_override) ... ok
+test_ai_flag_advances_or_defers_review_only (test_capitalguard.EvidenceTests.test_ai_flag_advances_or_defers_review_only) ... ok
+test_api_failure_and_fallback_validation (test_capitalguard.EvidenceTests.test_api_failure_and_fallback_validation) ... ok
+test_archived_second_response_and_approved_dispositions (test_capitalguard.EvidenceTests.test_archived_second_response_and_approved_dispositions) ... ok
+test_duplicate_keys_and_unsupported_timing (test_capitalguard.EvidenceTests.test_duplicate_keys_and_unsupported_timing) ... ok
+test_each_flag_requires_its_own_disposition (test_capitalguard.EvidenceTests.test_each_flag_requires_its_own_disposition) ... ok
+test_fence_does_not_bypass_economic_event_guard (test_capitalguard.EvidenceTests.test_fence_does_not_bypass_economic_event_guard) ... ok
+test_genai_http_adapter_uses_documented_endpoint_and_shared_guard (test_capitalguard.EvidenceTests.test_genai_http_adapter_uses_documented_endpoint_and_shared_guard) ... ok
+test_packet_keeps_actual_payload_even_if_invalid (test_capitalguard.EvidenceTests.test_packet_keeps_actual_payload_even_if_invalid) ... ok
+test_rejects_repeated_economic_event_and_future_source (test_capitalguard.EvidenceTests.test_rejects_repeated_economic_event_and_future_source) ... ok
+test_single_json_fence_preserves_raw_response_and_checks (test_capitalguard.EvidenceTests.test_single_json_fence_preserves_raw_response_and_checks) ... ok
+test_structure_exact_source_and_required_coverage (test_capitalguard.EvidenceTests.test_structure_exact_source_and_required_coverage) ... ok
+test_bounds_refuse_nonfinite_or_outside_controls (test_capitalguard.FinancialTests.test_bounds_refuse_nonfinite_or_outside_controls) ... ok
+test_contract_refuses_dates_and_units (test_capitalguard.FinancialTests.test_contract_refuses_dates_and_units) ... ok
+test_contradiction_attractive_value_but_funding_breach (test_capitalguard.FinancialTests.test_contradiction_attractive_value_but_funding_breach) ... ok
+test_core_bridge_refuses_unreconciled_strategic_assets (test_capitalguard.FinancialTests.test_core_bridge_refuses_unreconciled_strategic_assets) ... ok
+test_decision_attribution_identifies_independent_actual_evidence_blocks (test_capitalguard.FinancialTests.test_decision_attribution_identifies_independent_actual_evidence_blocks) ... ok
+test_independent_continuity_when_funding_fails (test_capitalguard.FinancialTests.test_independent_continuity_when_funding_fails) ... ok
+test_inherited_base_reconciliation (test_capitalguard.FinancialTests.test_inherited_base_reconciliation) ... ok
+test_margin_of_safety_boundary (test_capitalguard.FinancialTests.test_margin_of_safety_boundary) ... ok
+test_policy_math_and_fixture_never_authorizes (test_capitalguard.FinancialTests.test_policy_math_and_fixture_never_authorizes) ... ok
+test_published_exxon_case_and_bad_terminal (test_capitalguard.FinancialTests.test_published_exxon_case_and_bad_terminal) ... ok
+test_published_output_matches_recomputation (test_capitalguard.FinancialTests.test_published_output_matches_recomputation) ... ok
+test_three_named_scenarios_are_causal (test_capitalguard.FinancialTests.test_three_named_scenarios_are_causal) ... ok
+test_cash_floor_and_financing_dependence (test_capitalguard.StressAndInputTests.test_cash_floor_and_financing_dependence) ... ok
+test_invalid_timing_and_nonpositive_ev (test_capitalguard.StressAndInputTests.test_invalid_timing_and_nonpositive_ev) ... ok
+test_missing_malformed_and_future_data (test_capitalguard.StressAndInputTests.test_missing_malformed_and_future_data) ... ok
+test_preexisting_liquidity_or_issuer_breach (test_capitalguard.StressAndInputTests.test_preexisting_liquidity_or_issuer_breach) ... ok
+test_stacked_driver_extremes_remain_accounting_valid (test_capitalguard.StressAndInputTests.test_stacked_driver_extremes_remain_accounting_valid) ... ok
+test_wrong_types_and_out_of_bounds_numbers (test_capitalguard.StressAndInputTests.test_wrong_types_and_out_of_bounds_numbers) ... ok
+test_manifest_uses_the_complete_official_shape (test_capitalguard.SubmissionPreflightTests.test_manifest_uses_the_complete_official_shape) ... ok
+test_required_repository_and_frozen_links (test_capitalguard.SubmissionPreflightTests.test_required_repository_and_frozen_links) ... ok
+test_video_links_and_actual_duration_format (test_capitalguard.SubmissionPreflightTests.test_video_links_and_actual_duration_format) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.685s
+
+OK

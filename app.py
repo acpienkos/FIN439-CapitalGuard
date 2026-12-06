@@ -128,10 +128,10 @@ committee, corporate_tab, portfolio_tab, evidence_tab = st.tabs(
 with committee:
     left, right = st.columns([1.45, 1])
     with left:
-        st.subheader("Financial action")
+        st.subheader("Financial action · student-approved")
         st.markdown(f"**{allocation['financial_action']}**")
     with right:
-        st.subheader("Committee use")
+        st.subheader("Committee use · student-approved")
         st.markdown(f"**{use_action.title()}** · {use_reason}")
     attribution = decision_attribution(allocation)
     blocked = [row for row in attribution if not row["clears_gate"]]
@@ -139,7 +139,7 @@ with committee:
         st.warning("Independent blockers · " + " · ".join(row["decision_area"] for row in blocked))
     else:
         st.info("The modeled case passes eligibility. Sizing and committee-use approval remain separate decisions.")
-    st.caption("Dated filing and price evidence feed a model calculation. The analyst approved the classroom policies. Portfolio holdings are synthetic and final recommendations await personal sign-off.")
+    st.caption("Student-approved recommendations: 0% new direct AMZN exposure; Revise before committee use. Classroom policies are hypothetical, portfolio holdings are synthetic, and independent human README-only validation remains pending.")
     with st.expander("How to read this decision"):
         st.write("Corporate finance projects annual cash after modeled financing. Portfolio eligibility reads the weakest year against the funding rule, then tests valuation evidence and the portfolio mandate. Evidence & validation shows what still prevents approval of the system.")
     st.markdown("#### Reopen the review only after these checks clear")
@@ -151,7 +151,8 @@ with committee:
         {"Metric": "Reserve, issuer exposure and direct stress", "Threshold": "≥ 10% reserve, ≤ 5% direct, ≤ 10% aggregate, ≤ 1% direct stress loss",
          "Evidence window": "Holdings and liquidity verified as of the decision date"},
     ])
-    st.write("**Committee ask.** Keep direct exposure at zero for this case. Authorize evidence gathering and model validation.")
+    st.write("**Student-approved committee ask.** Maintain 0% new direct AMZN exposure. Keep CapitalGuard in educational analysis while it remains under revision; reconsider only after the documented financial gates and independent system checks clear.")
+    st.caption("System-use review trigger: an independent README-only user must reproduce the material base case without coaching; resolve any material discrepancy; then review whether source, valuation and portfolio evidence support the intended use.")
     st.caption("Year-end headroom is conditional on the modeled financing schedule. It cannot establish intra-year liquidity, solvency, or capacity to raise capital.")
 
 with corporate_tab:

@@ -45,4 +45,4 @@ The forecast compounds higher AWS revenue into group sales with the selected mar
 >
 > I agree that clearing the funding gate alone is insufficient to justify purchasing Amazon shares. The experiment shows that stronger operating performance can improve funding capacity and valuation, but the investment decision should still depend on satisfying all eligibility criteria, including the valuation and portfolio-evidence requirements.
 
-Both final recommendations await separate student approval.
+The student later approved both committee decisions separately: 0% new direct AMZN exposure and Revise before committee use. The personal reflection above remains verbatim and the pre-run prediction was not modified. The approved decisions and conditions are recorded in the [decision memo](decision-memo.md).
