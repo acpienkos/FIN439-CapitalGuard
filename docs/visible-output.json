@@ -25,6 +25,10 @@
       "cash_floor": 25000,
       "cash_headroom": 6778.414744955109,
       "revolver_headroom": 15000,
+      "net_term_debt": 89246,
+      "securities_sales": 0,
+      "revolver_draw": 0,
+      "revolver_balance": 0,
       "fcff_gap": 0.0
     },
     {
@@ -38,6 +42,10 @@
       "cash_floor": 25000,
       "cash_headroom": 1.0913936421275139e-11,
       "revolver_headroom": 15000,
+      "net_term_debt": 25000,
+      "securities_sales": 34661.09691549679,
+      "revolver_draw": 0,
+      "revolver_balance": 0,
       "fcff_gap": -7.275957614183426e-12
     },
     {
@@ -51,6 +59,10 @@
       "cash_floor": 25000,
       "cash_headroom": -11184.33148894611,
       "revolver_headroom": 0,
+      "net_term_debt": 0,
+      "securities_sales": 1557.9030845032103,
+      "revolver_draw": 15000,
+      "revolver_balance": 15000,
       "fcff_gap": -7.275957614183426e-12
     },
     {
@@ -64,6 +76,10 @@
       "cash_floor": 25000,
       "cash_headroom": -3971.797250333795,
       "revolver_headroom": 0,
+      "net_term_debt": 0,
+      "securities_sales": 0,
+      "revolver_draw": 0,
+      "revolver_balance": 15000,
       "fcff_gap": 3.2741809263825417e-11
     },
     {
@@ -77,6 +93,10 @@
       "cash_floor": 25000,
       "cash_headroom": 20819.0956724134,
       "revolver_headroom": 15000,
+      "net_term_debt": 0,
+      "securities_sales": 0,
+      "revolver_draw": 0,
+      "revolver_balance": 0,
       "fcff_gap": -1.4551915228366852e-11
     }
   ],
@@ -90,6 +110,43 @@
     "2029 cash_headroom: -3971.80 USDm"
   ],
   "accounting_errors": [],
+  "financing_sensitivity": [
+    {
+      "case": "Selected policy and financing",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -11184.33148894611,
+      "funding_feasible": false,
+      "accounting_valid": true
+    },
+    {
+      "case": "$15bn policy floor",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -1184.3314889461108,
+      "funding_feasible": false,
+      "accounting_valid": true
+    },
+    {
+      "case": "$35bn policy floor",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -21348.952378798316,
+      "funding_feasible": false,
+      "accounting_valid": true
+    },
+    {
+      "case": "No assumed FY2027 term issue",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -35735.3147389461,
+      "funding_feasible": false,
+      "accounting_valid": true
+    },
+    {
+      "case": "No modeled revolver draw",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -26184.33148894611,
+      "funding_feasible": false,
+      "accounting_valid": true
+    }
+  ],
   "valuation_core_diagnostic": {
     "per_share": 39.045021524942285,
     "wacc": 0.1167257986116932,
@@ -117,6 +174,8 @@
       "Defensible range and margin of safety": false,
       "Verified portfolio evidence": false,
       "Five-year minimum horizon": true,
+      "Existing liquid reserve meets floor": true,
+      "Existing aggregate issuer exposure within cap": true,
       "Room under portfolio limits": true
     },
     "limits": {

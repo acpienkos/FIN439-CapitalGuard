@@ -1,6 +1,7 @@
 """CapitalGuard's dated issuer-to-portfolio contract and deterministic decision."""
 import json
 import math
+from decimal import Decimal
 from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
@@ -68,9 +69,45 @@ class Mandate:
     min_margin_of_safety: float = .20
 
 
+def finite_number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
 def load_snapshot(path=ROOT / "data" / "portfolio_fixture.json"):
     data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or set(data) != set(PortfolioSnapshot.__dataclass_fields__):
+        raise ValueError("Unexpected portfolio evidence fields")
+    if not isinstance(data["as_of"], str):
+        raise ValueError("Portfolio evidence requires an ISO date")
     return PortfolioSnapshot(**{**data, "as_of": date.fromisoformat(data["as_of"])})
+
+
+def financing_sensitivity(case="base", drivers=Drivers()):
+    """Development diagnostics under alternative funding capacity and policy floors."""
+    debt_without_2027 = model.fresh()["debt_net_change"]
+    debt_without_2027[0] += config.BRIDGE["known_debt_issuance"]
+    debt_without_2027[1] = 0
+    cases = (
+        ("Selected policy and financing", case, {}),
+        ("$15bn policy floor", case, {"minimum_cash": 15000}),
+        ("$35bn policy floor", case, {"minimum_cash": 35000}),
+        ("No assumed FY2027 term issue", case, {"debt_net_change": debt_without_2027}),
+        ("No modeled revolver draw", case, {"revolver_limit": 0}),
+    )
+    reports = []
+    for label, scenario, override in cases:
+        inputs, rows = model.forecast(
+            scenario, override, aws_shift=drivers.aws_growth_pp / 100,
+            margin_shift=drivers.gross_margin_pp / 100,
+            capex_scale=1 + drivers.future_capex_pct / 100,
+        )
+        status = model.diagnose(rows, inputs)
+        low = min(rows, key=lambda row: row["cash"])
+        headroom = low["cash"] - inputs["minimum_cash"]
+        reports.append({"case": label, "trough_year": low["year"],
+                        "minimum_headroom_usdm": 0.0 if abs(headroom) <= ROUNDING_TOLERANCE_USDM else headroom,
+                        "funding_feasible": status["funding_feasible"], "accounting_valid": status["accounting_valid"]})
+    return reports
 
 
 def corporate(case="base", drivers=Drivers()):
@@ -88,6 +125,8 @@ def corporate(case="base", drivers=Drivers()):
          "ending_cash": row["cash"], "cash_floor": result["inputs"]["minimum_cash"],
          "cash_headroom": row["cash"] - result["inputs"]["minimum_cash"],
          "revolver_headroom": result["inputs"]["revolver_limit"] - row["revolver"],
+         "net_term_debt": row["debt_net_change"], "securities_sales": row["securities_sale"],
+         "revolver_draw": row["revolver_draw"], "revolver_balance": row["revolver"],
          "fcff_gap": row["fcff_gap"]}
         for index, row in enumerate(result["rows"])
     ]
@@ -109,13 +148,15 @@ def allocate(issuer, snapshot, mandate=Mandate()):
             or issuer.headroom_unit != "USD millions" or issuer.model_version != "capitalguard-v1"
             or issuer.scenario not in SCENARIOS or issuer.min_headroom_year not in range(2026, 2031)):
         raise ValueError("Issuer/portfolio contract mismatch (entity, cutoff, units, scenario or version)")
-    if not all(math.isfinite(x) for x in (issuer.min_cash_headroom, issuer.reference_price, snapshot.balance)):
+    if not all(finite_number(x) for x in (issuer.min_cash_headroom, issuer.reference_price, snapshot.balance)):
         raise ValueError("Nonfinite issuer or portfolio input")
-    if issuer.reference_price <= 0 or snapshot.balance <= 0 or type(snapshot.horizon_years) is not int:
+    if (issuer.reference_price <= 0 or snapshot.balance <= 0 or type(snapshot.horizon_years) is not int
+            or snapshot.horizon_years < 0 or type(issuer.accounting_valid) is not bool
+            or type(issuer.funding_feasible) is not bool):
         raise ValueError("Invalid reference price, portfolio balance or horizon")
     bounded_rates = (*asdict(mandate).values(), snapshot.cash_weight, snapshot.fund_amzn_weight,
                      snapshot.amzn_stress_loss)
-    if not all(math.isfinite(rate) and 0 <= rate <= 1 for rate in bounded_rates) or snapshot.amzn_stress_loss == 0:
+    if not all(finite_number(rate) and 0 <= rate <= 1 for rate in bounded_rates) or snapshot.amzn_stress_loss == 0:
         raise ValueError("Invalid mandate or portfolio percentage")
     if snapshot.evidence_type not in {"synthetic_training", "verified"}:
         raise ValueError("Unknown portfolio evidence type")
@@ -135,18 +176,23 @@ def allocate(issuer, snapshot, mandate=Mandate()):
     margin = None
     valuation_passes = False
     if valuation_range is not None:
+        if not isinstance(valuation_range, (tuple, list)) or len(valuation_range) != 2:
+            raise ValueError("Valuation range requires two bounds")
         low, high = valuation_range
-        if not (math.isfinite(low) and math.isfinite(high) and 0 < low < high):
+        if not (finite_number(low) and finite_number(high) and 0 < low < high):
             raise ValueError("Valuation range must have ordered, positive, distinct bounds")
         margin = 1 - issuer.reference_price / low
-        valuation_passes = issuer.reference_price <= low * (1 - mandate.min_margin_of_safety)
+        max_price = Decimal(str(low)) * (1 - Decimal(str(mandate.min_margin_of_safety)))
+        valuation_passes = Decimal(str(issuer.reference_price)) <= max_price
     gates = {
         "Accounting reconciles": issuer.accounting_valid,
         "Projected corporate funding": issuer.funding_feasible and issuer.min_cash_headroom >= 0,
         "Defensible range and margin of safety": valuation_passes,
         "Verified portfolio evidence": snapshot.evidence_type == "verified",
         "Five-year minimum horizon": snapshot.horizon_years >= 5,
-        "Room under portfolio limits": ceiling > 0,
+        "Existing liquid reserve meets floor": limits["Cash reserve headroom"] >= -1e-12,
+        "Existing aggregate issuer exposure within cap": limits["Aggregate issuer cap less indirect exposure"] >= -1e-12,
+        "Room under portfolio limits": ceiling > 1e-12,
     }
     eligible = all(gates.values())
     return {
@@ -195,6 +241,7 @@ def visible_output(case="base", drivers=Drivers()):
     return {"issuer_contract": asdict(issuer), "annual_usdm": annual,
             "drivers": asdict(drivers), "funding_errors": result["funding_errors"],
             "accounting_errors": result["accounting_errors"],
+            "financing_sensitivity": financing_sensitivity(case, drivers),
             "valuation_core_diagnostic": {key: valuation[key] for key in core_keys} if valuation else None,
             "portfolio_case": asdict(snapshot), "allocation": allocate(issuer, snapshot),
             "committee_use": system_review(), "published_case": known_answer()}

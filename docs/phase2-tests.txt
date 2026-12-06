@@ -1,0 +1,33 @@
+Automated source-only export and dependencies installed into an initially empty target.
+CPython 3.13.7 on Windows x64. No Purdue credentials supplied.
+test_app_interaction_reset_and_visible_decision (test_capitalguard.DashboardTests.test_app_interaction_reset_and_visible_decision) ... ok
+test_admitted_finding_changes_review_state_without_allocation_override (test_capitalguard.EvidenceTests.test_admitted_finding_changes_review_state_without_allocation_override) ... ok
+test_ai_flag_advances_or_defers_review_only (test_capitalguard.EvidenceTests.test_ai_flag_advances_or_defers_review_only) ... ok
+test_api_failure_and_fallback_validation (test_capitalguard.EvidenceTests.test_api_failure_and_fallback_validation) ... ok
+test_duplicate_keys_and_unsupported_timing (test_capitalguard.EvidenceTests.test_duplicate_keys_and_unsupported_timing) ... ok
+test_each_flag_requires_its_own_disposition (test_capitalguard.EvidenceTests.test_each_flag_requires_its_own_disposition) ... ok
+test_genai_http_adapter_uses_documented_endpoint_and_shared_guard (test_capitalguard.EvidenceTests.test_genai_http_adapter_uses_documented_endpoint_and_shared_guard) ... ok
+test_packet_keeps_actual_payload_even_if_invalid (test_capitalguard.EvidenceTests.test_packet_keeps_actual_payload_even_if_invalid) ... ok
+test_rejects_repeated_economic_event_and_future_source (test_capitalguard.EvidenceTests.test_rejects_repeated_economic_event_and_future_source) ... ok
+test_structure_exact_source_and_required_coverage (test_capitalguard.EvidenceTests.test_structure_exact_source_and_required_coverage) ... ok
+test_bounds_refuse_nonfinite_or_outside_controls (test_capitalguard.FinancialTests.test_bounds_refuse_nonfinite_or_outside_controls) ... ok
+test_contract_refuses_dates_and_units (test_capitalguard.FinancialTests.test_contract_refuses_dates_and_units) ... ok
+test_contradiction_attractive_value_but_funding_breach (test_capitalguard.FinancialTests.test_contradiction_attractive_value_but_funding_breach) ... ok
+test_independent_continuity_when_funding_fails (test_capitalguard.FinancialTests.test_independent_continuity_when_funding_fails) ... ok
+test_inherited_base_reconciliation (test_capitalguard.FinancialTests.test_inherited_base_reconciliation) ... ok
+test_margin_of_safety_boundary (test_capitalguard.FinancialTests.test_margin_of_safety_boundary) ... ok
+test_policy_math_and_fixture_never_authorizes (test_capitalguard.FinancialTests.test_policy_math_and_fixture_never_authorizes) ... ok
+test_published_exxon_case_and_bad_terminal (test_capitalguard.FinancialTests.test_published_exxon_case_and_bad_terminal) ... ok
+test_published_output_matches_recomputation (test_capitalguard.FinancialTests.test_published_output_matches_recomputation) ... ok
+test_three_named_scenarios_are_causal (test_capitalguard.FinancialTests.test_three_named_scenarios_are_causal) ... ok
+test_cash_floor_and_financing_dependence (test_capitalguard.StressAndInputTests.test_cash_floor_and_financing_dependence) ... ok
+test_invalid_timing_and_nonpositive_ev (test_capitalguard.StressAndInputTests.test_invalid_timing_and_nonpositive_ev) ... ok
+test_missing_malformed_and_future_data (test_capitalguard.StressAndInputTests.test_missing_malformed_and_future_data) ... ok
+test_preexisting_liquidity_or_issuer_breach (test_capitalguard.StressAndInputTests.test_preexisting_liquidity_or_issuer_breach) ... ok
+test_stacked_driver_extremes_remain_accounting_valid (test_capitalguard.StressAndInputTests.test_stacked_driver_extremes_remain_accounting_valid) ... ok
+test_wrong_types_and_out_of_bounds_numbers (test_capitalguard.StressAndInputTests.test_wrong_types_and_out_of_bounds_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.713s
+
+OK

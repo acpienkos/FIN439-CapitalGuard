@@ -8,17 +8,30 @@ import pandas as pd
 import streamlit as st
 
 from coursework import config, model
-from evidence_review import SYSTEM, load_excerpts, prompt, record, request_review
-from finance import BOUNDS, SCENARIOS, Drivers, allocate, corporate, known_answer, load_snapshot, system_review, visible_output
+from evidence_review import (
+    SYSTEM, aggregate_disposition, load_excerpts, personal_disposition, prompt, record, request_review,
+)
+from finance import (
+    BOUNDS, SCENARIOS, Drivers, allocate, corporate, financing_sensitivity,
+    known_answer, load_snapshot, system_review, visible_output,
+)
 
 st.set_page_config(page_title="CapitalGuard | Committee Review", page_icon="CG", layout="wide")
 
 st.markdown("""
 <style>
-[data-testid="stAppViewContainer"] .block-container {max-width: 1240px; padding-top: 2.6rem}
-[data-testid="stMetric"] {padding: 14px 18px; border: 1px solid #d7dee8; border-radius: 12px}
+[data-testid="stAppViewContainer"] .block-container {max-width: 1296px; padding-top: 2.1rem}
+[data-testid="stMetric"] {padding: 12px 14px; border: 1px solid #dce5ee; border-radius: 10px; background: #f8fafc}
 [data-testid="stMetricValue"] {font-variant-numeric: tabular-nums}
-[data-testid="stSidebar"] {border-right: 1px solid #d7dee8}
+[data-testid="stSidebar"] {border-right: 1px solid #dce5ee}
+[data-testid="stHeading"] h1 {letter-spacing: -.04em}
+.cg-context {border-left: 4px solid #147f75; padding: .55rem .85rem; background: #edf7f5; border-radius: 5px; color: #123d38}
+.cg-bridge {display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: .65rem; align-items: center; margin: .25rem 0 1rem}
+.cg-bridge section {padding: .75rem; background: #f5f8fb; border: 1px solid #dce5ee; border-radius: 10px}
+.cg-bridge b {display: block; font-size: 1.28rem; color: #172b45}
+.cg-bridge small {color: #405974}
+.cg-bridge > span {color: #147f75; font-weight: 800}
+@media (max-width: 640px) {.cg-bridge {grid-template-columns: 1fr} .cg-bridge > span {display: none}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -59,48 +72,67 @@ try:
     drivers = Drivers(**{name: st.session_state[name] for name in BOUNDS})
     issuer, annual, result = corporate(active_scenario, drivers)
     allocation = allocate(issuer, snapshot)
-    sources = load_excerpts()
 except (OSError, TypeError, ValueError, KeyError) as error:
     st.error(f"Decision withheld because input validation failed. {error}")
     st.stop()
 
+try:
+    sources = load_excerpts()
+    source_error = None
+except (OSError, TypeError, ValueError, KeyError) as error:
+    sources = {}
+    source_error = str(error)
+
 review_packet = st.session_state.get("review_packet")
-valid_review = bool(review_packet and review_packet["validated"] is not None)
-judgment = st.session_state.get("review_judgment")
+valid_review = bool(sources and review_packet and review_packet["validated"] is not None)
+judgments = st.session_state.get("review_judgments", {})
 use_action, use_reason = system_review(
     valid_review,
-    judgment["disposition"] if valid_review and judgment else None,
+    aggregate_disposition(review_packet, sources, judgments) if valid_review else None,
     model_flag=valid_review and any(item["needs_review"] for item in review_packet["validated"]["events"]),
 )
 
-st.caption(f"AMZN · {issuer.as_of:%B %d, %Y} historical cutoff · {active_scenario.title()} scenario · USD")
-st.warning("Portfolio demonstration uses synthetic holdings and a synthetic stress. It supports no live allocation.")
+st.markdown(
+    f'<div class="cg-context"><strong>AMZN · {issuer.as_of:%b %d, %Y}</strong> historical cutoff '
+    f'&nbsp; | &nbsp; {active_scenario.title()} scenario &nbsp; | &nbsp; Synthetic portfolio, USD</div>',
+    unsafe_allow_html=True,
+)
 metrics = st.columns(4)
 headroom_label = f"${abs(issuer.min_cash_headroom) / 1000:,.2f}bn"
 if issuer.min_cash_headroom < 0:
     headroom_label = "−" + headroom_label
-metrics[0].metric("Minimum cash headroom", headroom_label, f"FY{issuer.min_headroom_year}", delta_color="off")
+metrics[0].metric(f"Cash headroom · FY{issuer.min_headroom_year}", headroom_label,
+                  help="Lowest modeled year-end cash less the policy floor.")
 metrics[1].metric("Direct allocation ceiling", f"{allocation['recommended_direct_ceiling']:.2%}")
 metrics[2].metric("System-use decision", use_action.title())
-metrics[3].metric("Reference AMZN price", f"${issuer.reference_price:,.2f}")
+metrics[3].metric("Historical AMZN close", f"${issuer.reference_price:,.2f}")
 
 committee, corporate_tab, portfolio_tab, evidence_tab = st.tabs(
     ["Committee decision", "Corporate finance", "Portfolio eligibility", "Evidence & validation"]
 )
 
 with committee:
-    st.subheader(allocation["financial_action"])
+    left, right = st.columns([1.45, 1])
+    with left:
+        st.subheader("Financial action")
+        st.markdown(f"**{allocation['financial_action']}**")
+    with right:
+        st.subheader("Committee use")
+        st.markdown(f"**{use_action.title()}** · {use_reason}")
     if issuer.funding_feasible:
         st.info("This modeled funding path clears its floor. A positive direct position also requires a defensible valuation range and verified portfolio evidence.")
     else:
         st.warning("The selected path breaches modeled funding limits. Its core DCF is diagnostic.")
-    st.write(f"**Committee use — {use_action.title()}.** {use_reason}")
-    st.write(
-        "**Review trigger.** Reconcile financing and investment cash uses at the next quarterly disclosure. "
-        "Reopen only after minimum projected headroom across the approved forecast is at least $0, "
-        "the price is at least 20% below the defensible low valuation bound, and updated portfolio "
-        "exposure, liquidity and stress limits pass."
-    )
+    st.caption("Historical corporate inputs feed a current model calculation. Synthetic portfolio assumptions support training only.")
+    st.markdown("#### Reopen the review only after these checks clear")
+    st.table([
+        {"Metric": "Minimum projected cash headroom", "Threshold": "≥ $0 over the five modeled fiscal year-ends",
+         "Evidence window": "Next quarterly filing and intervening financing disclosures"},
+        {"Metric": "Price relative to defensible low valuation", "Threshold": "≤ 80% of low bound",
+         "Evidence window": "Decision-date close with valuation updated for the latest filing"},
+        {"Metric": "Reserve, issuer exposure and direct stress", "Threshold": "≥ 10% reserve, ≤ 5% direct, ≤ 10% aggregate, ≤ 1% direct stress loss",
+         "Evidence window": "Holdings and liquidity verified as of the decision date"},
+    ])
     st.write("**Committee ask.** Keep direct exposure at zero for this case. Authorize evidence gathering and model validation.")
     st.caption("Year-end headroom is conditional on the modeled financing schedule. It cannot establish intra-year liquidity, solvency, or capacity to raise capital.")
 
@@ -112,7 +144,7 @@ with corporate_tab:
         "Reserve status": ["Below floor" if row["cash_headroom"] < -1e-6 else "At or above floor" for row in annual],
     })
     bars = alt.Chart(chart).mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4).encode(
-        x=alt.X("Year:O", title="Fiscal year"),
+        x=alt.X("Year:O", title="Fiscal year", axis=alt.Axis(labelAngle=0)),
         y=alt.Y("Cash headroom ($bn):Q", title="Ending cash less operating floor ($bn)"),
         color=alt.Color("Reserve status", scale=alt.Scale(
             domain=["At or above floor", "Below floor"], range=["#157A73", "#C15E43"]
@@ -125,8 +157,10 @@ with corporate_tab:
         st.success("Accounting continuity and both signed FCFF routes reconcile.")
     else:
         st.error("Accounting validation failed.")
-    for item in result["accounting_errors"] + result["funding_errors"]:
-        st.write(item)
+    if result["accounting_errors"] or result["funding_errors"]:
+        with st.expander("Accounting and funding check details"):
+            for item in result["accounting_errors"] + result["funding_errors"]:
+                st.write(item)
     annual_table = pd.DataFrame([
         {"FY": r["year"], "Revenue ($bn)": r["sales"]/1000, "Cash capex ($bn)": r["cash_capex"]/1000,
          "Signed FCFF ($bn)": r["signed_fcff"]/1000, "Ending cash ($bn)": r["ending_cash"]/1000,
@@ -134,7 +168,15 @@ with corporate_tab:
          "Revolver room ($bn)": r["revolver_headroom"]/1000}
         for r in annual
     ])
-    st.dataframe(annual_table.round(2), hide_index=True)
+    with st.expander("Annual statements and financing sources"):
+        st.dataframe(annual_table.round(2), hide_index=True)
+        st.dataframe([
+            {"FY": r["year"], "Net term debt ($bn)": round(r["net_term_debt"]/1000, 2),
+             "Securities sold ($bn)": round(r["securities_sales"]/1000, 2),
+             "Revolver draw ($bn)": round(r["revolver_draw"]/1000, 2),
+             "Revolver at year-end ($bn)": round(r["revolver_balance"]/1000, 2)}
+            for r in annual
+        ], hide_index=True)
     st.subheader("Named scenarios at default driver settings")
     scenario_rows = []
     for case in SCENARIOS:
@@ -147,6 +189,15 @@ with corporate_tab:
             "Causal assumptions": case_output["reason"],
         })
     st.dataframe(scenario_rows, hide_index=True)
+    with st.expander("Sensitivity to the cash floor and financing access"):
+        st.caption("Policy-floor and funding-source diagnostics for the selected case. These scenarios leave the published DCF reference separate.")
+        st.dataframe([
+            {"Case": row["case"], "Trough FY": row["trough_year"],
+             "Headroom ($bn)": round(row["minimum_headroom_usdm"]/1000, 2),
+             "Funding": "Pass" if row["funding_feasible"] else "Breach"}
+            for row in financing_sensitivity(active_scenario, drivers)
+        ], hide_index=True)
+        st.write("The $25bn floor is an analyst liquidity buffer. The model assumes a $15bn revolver with renewal beyond November 2028, retains assumed $25bn FY2027 term financing in the selected case and omits shorter facilities. Funding gaps after modeled financing indicate limited flexibility, not a missed payment or a default probability.")
     st.subheader("Valuation evidence")
     valuation = result["valuation"]
     if valuation:
@@ -174,12 +225,24 @@ with corporate_tab:
 
 with portfolio_tab:
     st.subheader("From issuer funding to position size")
+    funding_label = "Pass" if allocation["gates"]["Projected corporate funding"] else "Blocked"
+    st.markdown(
+        f'<div class="cg-bridge"><section><small>Issuer cash headroom</small><b>{headroom_label}</b>'
+        f'<small>FY{issuer.min_headroom_year} modeled trough</small></section><span aria-hidden="true">→</span>'
+        f'<section><small>Portfolio funding gate</small><b>{funding_label}</b>'
+        f'<small>Policy minimum is $0</small></section><span aria-hidden="true">→</span>'
+        f'<section><small>Decision ceiling</small><b>{allocation["recommended_direct_ceiling"]:.2%}</b>'
+        f'<small>{allocation["illustrative_ceiling"]:.2%} before evidence gates</small></section></div>',
+        unsafe_allow_html=True,
+    )
     st.write(
         f"The corporate engine passes {headroom_label} of FY{issuer.min_headroom_year} minimum headroom "
         "to the portfolio engine using a dated contract denominated in USD millions. "
         "Negative headroom blocks direct eligibility even if valuation looks favorable."
     )
-    st.table([{"Decision gate": name, "Verdict": "Pass" if ok else "Blocked"} for name, ok in allocation["gates"].items()])
+    with st.expander("All decision gates"):
+        st.dataframe([{"Decision gate": name, "Verdict": "Pass" if ok else "Blocked"} for name, ok in allocation["gates"].items()],
+                     hide_index=True, width="stretch")
     st.write("**Hypothetical mandate.** $100,000, five-year minimum. New direct exposure is funded from the liquid reserve. The broad fund weight stays fixed. All weights are long-only and fully funded.")
     st.dataframe([
         {"Constraint": name, "Room for new direct AMZN": f"{max(0, value):.2%}",
@@ -215,6 +278,8 @@ with portfolio_tab:
 
 with evidence_tab:
     st.subheader("Filing narrative review")
+    if source_error:
+        st.error(f"Filing evidence unavailable. Committee use remains pending. {source_error}")
     st.write("Review how the quarter-end commitment, in-period cash uses, later OpenAI settlement and debt issuance relate. A guarded output is a source-review input. Your disposition changes the committee workflow.")
     st.markdown(f"[Amazon Form 10-Q]({config.SEC}) · [Purdue GenAI Studio API guide](https://docs.rcac.purdue.edu/services/genai/api/)")
     with st.expander("View dated excerpts and exact prompt"):
@@ -225,9 +290,9 @@ with evidence_tab:
 
     def save_packet(packet):
         st.session_state["review_packet"] = packet
-        st.session_state.pop("review_judgment", None)
+        st.session_state.pop("review_judgments", None)
 
-    if st.button("Request Purdue GenAI Studio review"):
+    if st.button("Request Purdue GenAI Studio review", disabled=not sources):
         try:
             with st.spinner("Reviewing filing narratives…"):
                 save_packet(request_review(sources))
@@ -241,7 +306,7 @@ with evidence_tab:
         st.write("If the API fails, submit the exact system message and prompt above to your approved model. Paste the actual response and identify the tool and model.")
         model_name = st.text_input("Manual tool and model")
         manual = st.text_area("Actual model response")
-        if st.button("Validate pasted response"):
+        if st.button("Validate pasted response", disabled=not sources):
             if model_name.strip() and manual.strip():
                 save_packet(record(manual, sources, "Manual prompt and paste", model_name.strip()))
                 st.rerun()
@@ -257,21 +322,27 @@ with evidence_tab:
                 for observation in event["observations"]:
                     st.text(f"{observation['kind']} · {observation['quote']}")
             with st.form("human_review"):
+                source_id = st.selectbox("Filing passage checked", list(sources))
                 choice = st.radio("Personal disposition", ["Reconcile before use", "Cleared after independent check"])
-                notes = st.text_area("Source locator, your challenge or correction, and how you verified it")
+                notes = st.text_area("State the reported amount, the forecast or bridge line, and your challenge or correction")
                 if st.form_submit_button("Record personal disposition"):
-                    if len(notes.strip()) < 20:
-                        st.warning("Record a substantive source check before the disposition.")
+                    try:
+                        finding = personal_disposition(
+                            review_packet, sources, source_id,
+                            "reconcile" if choice == "Reconcile before use" else "cleared", notes,
+                        )
+                        st.session_state["review_judgments"] = {**judgments, finding["event"]: finding}
+                    except ValueError as error:
+                        st.warning(str(error))
                     else:
-                        st.session_state["review_judgment"] = {
-                            "disposition": "reconcile" if choice == "Reconcile before use" else "cleared",
-                            "notes": notes.strip(),
-                        }
                         st.rerun()
         else:
             st.error(f"Guard rejected the response. {review_packet['guard_error']}")
+        if judgments:
+            for item in judgments.values():
+                st.text(f"{item['source_id']} · {item['disposition']} · {item['schedule_line']}")
         st.download_button("Download review record", json.dumps(
-            {**review_packet, "personal_disposition": judgment}, indent=2, ensure_ascii=False,
+            {**review_packet, "personal_dispositions": judgments}, indent=2, ensure_ascii=False,
         ), "capitalguard-review.json", mime="application/json")
     else:
         st.info("Offline mode. No actual model response has been recorded in this session.")
@@ -279,8 +350,8 @@ with evidence_tab:
     st.subheader("Deterministic validation")
     benchmark = known_answer()
     st.write(
-        f"Published Exxon teaching case · enterprise value ${benchmark['enterprise_usd_bn']:.2f}bn "
-        f"and equity value ${benchmark['equity_usd_bn']:.2f}bn. "
+        f"Published Exxon teaching case · enterprise value USD {benchmark['enterprise_usd_bn']:.2f}bn "
+        f"and equity value USD {benchmark['equity_usd_bn']:.2f}bn. "
         "These reconcile to the hand-checked stable-growth calculation."
     )
     st.markdown("[Damodaran, Valuation: Closing Thoughts, slide 5](https://pages.stern.nyu.edu/~adamodar/pdfiles/eqnotes/valclose09.pdf#page=3)")

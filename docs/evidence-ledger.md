@@ -8,7 +8,7 @@ Development snapshot. Decision cutoff September 10, 2026. All modeled corporate 
 | H1 acquisition and other investment cash use $39,767m | Amazon Q2 10-Q condensed cash-flow statement, six months ended June 30. See the retained finance input ledger in `coursework/data/`. | Personally verify relationship between broad cash line and the in-period OpenAI amount. |
 | Subsequent OpenAI funded amount $21,300m | Q2 10-Q Note 2 and MD&A describe the same remaining settlement. Added once to FY2026 nonoperating investment cash use. | Verify that no earlier amount or remaining commitment is booked twice. |
 | Subsequent debt $25,000m | Q2 10-Q Note 5. Subsequent issue paired with cash in the core bridge. Distinct from the modeled FY2027 financing assumption. | Reported issuer amount is principal. The inherited schedule approximates proceeds and does not capture every issuance cost. |
-| Cash floor $25,000m | Analyst assumption in the Project 1 legacy register. Cash headroom is ending cash less that floor after modeled financing responses. | Year-end results miss intra-year liquidity. Forecast does not establish market access, distress or default. |
+| Cash floor $25,000m | Analyst assumption in the Project 1 legacy register. It is about 29% of reported FY2025 cash and equivalents of $86.81bn and about 2.2 weeks of FY2025 operating expenses after subtracting $41.86bn of PP&E depreciation. | Both are scale anchors. Expenses are an imperfect spend proxy and cash includes amounts that may be geographically or operationally constrained. This is neither a treasury target nor a minimum required to pay creditors. |
 | DCF price and comparable references | Project 1 September 10 close and dated peer inputs. Operating leases remain rent, finance leases and facilities financing are treated as debt-like. Peer market dates are aligned, accounting period ends differ. | Vendor close and WACC inputs are inherited references. Verify price lineage, peer filing values, and selection before treating any range as investable. |
 | Downside and look-through | Scenario-only one-time 30% AMZN equity decline, 15% liquid reserve, and 85% broad-fund sleeve classified with 4% embedded AMZN exposure. | No actual fund/security holdings, history, performance estimate or settlement claim. |
 | Project 2 historical case | The separate October 20, 2026 snapshot covered a $50k homebuyer. Saved memo records 90% BIL / 10% VT as a modeled pass and 0% live authorization. | No data are imported from that later observation window. No restricted raw prices or ALFRED files are distributed. |
@@ -30,6 +30,24 @@ Development snapshot. Decision cutoff September 10, 2026. All modeled corporate 
 - A 10% aggregate cap and 10% liquid reserve constrain separate risks. An 85% fund sleeve × 4% look-through implies 3.40% indirect exposure; 15% reserve leaves 5 percentage points of spendable cash above its floor. Long-only full funding is checked with portfolio weight validation. For real use, confirm fungibility, settlement and data scope.
 - A 20% margin of safety means price ≤ 80% of the low end of a defensible range. With the dated $251.89 reference this requires a low end of at least $314.87 after upward cent rounding. The engine uses unrounded values. Sensitivity and peer references cannot justify that range on their own.
 - The five-year horizon is a minimum case for considering direct equity. It cannot guarantee a positive outcome or substitute for loss tolerance. Negative headroom is a portfolio policy veto. Review the cash floor, committed financing assumption, source-dependent headroom and sample stress before adopting the threshold.
+
+## Funding robustness and economics
+
+The modeled year-end headroom is ending cash after securities sales and permitted revolver flows less the policy floor. Changing the floor can change the timing of sales and borrowing, so each sensitivity reruns the financing waterfall. The floor is neither a covenant nor a legal insolvency test. Negative headroom can coexist with positive cash. It indicates less liquidity flexibility than this policy demands and can inform the willingness to take equity risk. A default conclusion would require scheduled obligations, accessible liquidity, covenant and collateral analysis, refinancing availability, and maturity-specific forecasts.
+
+| Development diagnostic at base operating assumptions | Lowest headroom | Trough |
+|---|---:|---|
+| $25bn cash floor and modeled financing | −$11.18bn | FY2028 |
+| $15bn cash floor | −$1.18bn | FY2028 |
+| $35bn cash floor | −$21.35bn | FY2028 |
+| Without assumed $25bn FY2027 net term issuance | −$35.74bn | FY2028 |
+| Without modeled revolver draws | −$26.18bn | FY2028 |
+
+The base schedule takes FY2026 net term debt of $89.246bn, using the $64.246bn cash-flow proxy and the subsequent $25.0bn notes. The FY2027 $25bn net issue is assumed and years after FY2027 assume net debt stays flat, implicitly rolling maturities. The base forces securities sales first at carrying value and includes at most $15bn of revolver balances, assuming renewal past the credit agreement's November 2028 maturity. The archived Q2 filing, Note 5, also identifies a $5bn short-term line maturing October 2026 and a $17.5bn single-draw term loan with a September 30, 2026 draw deadline. The model excludes them as persistent forecast funding and does not establish whether they were ultimately utilized. The case does not model covenants, refinancing spreads by maturity, every fee or local cash restrictions.
+
+Low combines slower AWS monetization, margin pressure and elevated infrastructure outlays. Base assumes installed capacity begins paying off as subsequent capex normalizes. High combines better margins and lower future capex while preserving sales growth. That is a favorable efficiency hypothesis, not a demonstrated operating commitment. It clears the cash floor with zero trough cushion to the model's tolerance. Scenarios hold the financing schedule fixed to isolate the operating differences. The funding diagnostics show how that common assumption matters.
+
+The diagnostic DCF uses an inherited date and a prorated stub, sustained positive terminal operating cash, and an assumed normalization of reinvestment. Because discounted explicit FCFF is negative, the ratio of terminal PV to positive enterprise value exceeds 100%. It is a concentration diagnostic. The peer comparisons apply different businesses' multiples to Amazon. A narrower peer result would still need period, growth, risk, lease and strategic-asset adjustments before it could define an investable range.
 
 ## Priority failure budget
 

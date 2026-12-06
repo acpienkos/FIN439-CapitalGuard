@@ -163,13 +163,14 @@ def dcf(cashflows,rate,g,terminal_fcff,times=None):
     if not all(math.isfinite(v) for v in cashflows+[rate,g,terminal_fcff]):raise ValueError('Nonfinite DCF input')
     if rate<=g or g<=-1 or rate<=-1:raise ValueError('Require WACC > growth > -100%')
     if terminal_fcff<=0:raise ValueError('Require supported positive terminal cash flow')
-    times=times or list(range(1,len(cashflows)+1))
+    times = list(range(1, len(cashflows) + 1)) if times is None else times
     if len(times)!=len(cashflows) or not times or any(not math.isfinite(t) or t<=0 for t in times) or any(a>=b for a,b in zip(times,times[1:])):raise ValueError('Invalid cashflow timing')
     pv=[x/(1+rate)**t for x,t in zip(cashflows,times)]
     tv=terminal_fcff/(rate-g);pvt=tv/(1+rate)**times[-1]
     ev=sum(pv)+pvt
+    # A ratio to nonpositive EV has no useful concentration interpretation.
     return dict(pv_cashflows=pv,pv_explicit=sum(pv),terminal_value=tv,pv_terminal=pvt,
-                enterprise_value=ev,terminal_dependence=pvt/ev if ev else None)
+                enterprise_value=ev,terminal_dependence=pvt/ev if ev > 0 else None)
 
 def value(rows,a,rate=None,g=c.TERMINAL_G,bridge=None):
     if not diagnose(rows,a)['accounting_valid']:raise ValueError('Accounting failure; valuation refused')

@@ -5,11 +5,14 @@ import unittest
 from dataclasses import replace
 from datetime import timedelta
 from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 from coursework import model
-from evidence_review import ENDPOINT, load_excerpts, record, request_review, validate
-from finance import AS_OF, Drivers, ROOT, allocate, corporate, known_answer, load_snapshot, system_review, visible_output
+from evidence_review import ENDPOINT, aggregate_disposition, load_excerpts, personal_disposition, record, request_review, validate
+from finance import AS_OF, Drivers, ROOT, allocate, corporate, financing_sensitivity, known_answer, load_snapshot, system_review, visible_output
 
 
 def guard_fixture(sources):
@@ -120,6 +123,75 @@ class FinancialTests(unittest.TestCase):
         self.assertEqual(frozen, json.loads(json.dumps(visible_output(), default=str)))
 
 
+class StressAndInputTests(unittest.TestCase):
+    def test_cash_floor_and_financing_dependence(self):
+        selected, low_floor, high_floor, no_issue, no_revolver = financing_sensitivity()
+        self.assertAlmostEqual(selected["minimum_headroom_usdm"], -11184.33148894611)
+        self.assertGreater(low_floor["minimum_headroom_usdm"], selected["minimum_headroom_usdm"])
+        self.assertLess(high_floor["minimum_headroom_usdm"], selected["minimum_headroom_usdm"])
+        self.assertLess(no_issue["minimum_headroom_usdm"], selected["minimum_headroom_usdm"])
+        self.assertAlmostEqual(no_revolver["minimum_headroom_usdm"] - selected["minimum_headroom_usdm"], -15000)
+        self.assertTrue(all(row["accounting_valid"] for row in (selected, low_floor, high_floor, no_issue, no_revolver)))
+
+    def test_stacked_driver_extremes_remain_accounting_valid(self):
+        for case in ("low", "base", "high"):
+            for drivers in (Drivers(-10, -1, 10), Drivers(5, 1, -10)):
+                with self.subTest(case=case, drivers=drivers):
+                    issuer, annual, _ = corporate(case, drivers)
+                    self.assertTrue(issuer.accounting_valid)
+                    self.assertEqual(annual[0]["cash_capex"], 220000)
+                    self.assertTrue(all(abs(row["fcff_gap"]) < 1e-6 for row in annual))
+
+    def test_preexisting_liquidity_or_issuer_breach(self):
+        issuer, _, _ = corporate()
+        snapshot = load_snapshot()
+        self.assertFalse(allocate(issuer, replace(snapshot, cash_weight=.09))["gates"]["Existing liquid reserve meets floor"])
+        high_lookthrough = allocate(issuer, replace(snapshot, fund_amzn_weight=.2))
+        self.assertFalse(high_lookthrough["gates"]["Existing aggregate issuer exposure within cap"])
+        self.assertEqual(high_lookthrough["illustrative_ceiling"], 0)
+        cash_binding = allocate(issuer, replace(snapshot, cash_weight=.11))
+        self.assertIn("Cash reserve headroom", cash_binding["binding"])
+        self.assertAlmostEqual(cash_binding["illustrative_ceiling"], .01)
+
+    def test_wrong_types_and_out_of_bounds_numbers(self):
+        issuer, _, _ = corporate()
+        snapshot = load_snapshot()
+        for bad in (replace(snapshot, cash_weight=True), replace(snapshot, horizon_years=-1),
+                    replace(snapshot, amzn_stress_loss=0), replace(snapshot, balance=float("inf"))):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                allocate(issuer, bad)
+        for bad in (replace(issuer, accounting_valid="yes"), replace(issuer, min_cash_headroom=True),
+                    replace(issuer, defensible_range_usd_per_share=(42,))):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                allocate(bad, snapshot)
+
+    def test_invalid_timing_and_nonpositive_ev(self):
+        with self.assertRaises(ValueError):
+            model.dcf([54], .08, .02, 55, [])
+        with self.assertRaises(ValueError):
+            model.dcf([54, 55], .08, .02, 56, [1, 1])
+        self.assertIsNone(model.dcf([-1000], .08, .02, 1)["terminal_dependence"])
+
+    def test_missing_malformed_and_future_data(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "bad.json"
+            with self.assertRaises(FileNotFoundError):
+                load_snapshot(path)
+            with self.assertRaises(FileNotFoundError):
+                load_excerpts(path)
+            for body in ("null", "[]", '{"as_of":"invalid"}'):
+                path.write_text(body, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    load_snapshot(path)
+                with self.assertRaises(ValueError):
+                    load_excerpts(path)
+            catalog = list(load_excerpts().values())
+            catalog[0]["published"] = (AS_OF + timedelta(days=1)).isoformat()
+            path.write_text(json.dumps(catalog), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Future source"):
+                load_excerpts(path)
+
+
 class EvidenceTests(unittest.TestCase):
     def setUp(self):
         self.sources = load_excerpts()
@@ -163,6 +235,51 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(request.get_header("Authorization"), "Bearer test-only")
         self.assertEqual(packet["validated"], self.fixture)
         self.assertNotIn("test-only", json.dumps(packet))
+
+    def test_admitted_finding_changes_review_state_without_allocation_override(self):
+        issuer, _, _ = corporate()
+        allocation = allocate(issuer, load_snapshot())
+        raw = json.dumps(self.fixture)
+        manual = record(raw, self.sources, "test manual route", "development fixture")
+        reviewed = personal_disposition(
+            manual, self.sources, "OPENAI_SETTLEMENT", "reconcile",
+            "Payment classification requires a source-to-cash-flow reconciliation.",
+        )
+        self.assertEqual(system_review(True, reviewed["disposition"])[0], "DEFER")
+        self.assertIn("investment cash use", reviewed["schedule_line"])
+        self.assertEqual(system_review(True, "cleared")[0], "REVISE")
+        self.assertEqual(allocate(issuer, load_snapshot()), allocation)
+        false = record('{"events":[]}', self.sources, "test manual route", "development fixture")
+        with self.assertRaisesRegex(ValueError, "guarded"):
+            personal_disposition(false, self.sources, "OPENAI_SETTLEMENT", "cleared",
+                                 "A fixture cannot satisfy the cited evidence check.")
+
+    def test_each_flag_requires_its_own_disposition(self):
+        packet = record(json.dumps(self.fixture), self.sources, "test manual", "fixture")
+        first = {"openai_commitment": {"disposition": "cleared"}}
+        self.assertIsNone(aggregate_disposition(packet, self.sources, first))
+        both = {**first, "july_debt": {"disposition": "cleared"}}
+        self.assertEqual(aggregate_disposition(packet, self.sources, both), "cleared")
+        both["july_debt"]["disposition"] = "reconcile"
+        self.assertEqual(aggregate_disposition(packet, self.sources, both), "reconcile")
+
+    def test_duplicate_keys_and_unsupported_timing(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            validate('{"events":[],"events":[]}', self.sources)
+        self.fixture["events"][0]["observations"][0]["kind"] = "post_period_payment"
+        with self.assertRaisesRegex(ValueError, "cash-timing"):
+            validate(json.dumps(self.fixture), self.sources)
+
+    def test_api_failure_and_fallback_validation(self):
+        with patch.dict(os.environ, {"GENAI_API_KEY": "", "GENAI_MODEL": ""}):
+            with self.assertRaisesRegex(ValueError, "GENAI_API_KEY"):
+                request_review(self.sources)
+        with patch.dict(os.environ, {"GENAI_API_KEY": "test-only", "GENAI_MODEL": "fixture"}):
+            with patch("evidence_review.build_opener") as opener:
+                opener.return_value.open.side_effect = HTTPError(ENDPOINT, 503, "fixture unavailable", {}, None)
+                with self.assertRaises(HTTPError):
+                    request_review(self.sources)
+        self.assertIsNotNone(record(json.dumps(self.fixture), self.sources, "test manual", "fixture")["validated"])
 
     def test_ai_flag_advances_or_defers_review_only(self):
         self.assertEqual(system_review()[0], "REVISE")

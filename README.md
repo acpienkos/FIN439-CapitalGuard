@@ -12,7 +12,7 @@ Use standard 64-bit Python 3.13 and PowerShell. Open PowerShell at the repositor
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
 ```
 
@@ -20,7 +20,7 @@ Open [http://127.0.0.1:8501](http://127.0.0.1:8501). If Python is installed with
 
 1. Read the two decisions on **Committee decision**.
 2. Inspect cash versus the floor on **Corporate finance**. Named scenarios stand on their own. Sidebar overlays apply to the selected scenario. Use **Reset to base case** to clear them.
-3. Open **Portfolio eligibility** to see the funding gate, evidence gates and position-size arithmetic.
+3. Open **Portfolio eligibility** to follow cash headroom through the funding gate to the decision ceiling. The sizing table distinguishes arithmetic constraints from eligibility.
 4. Open **Evidence & validation** to inspect the source passages, known-answer case, or download the deterministic output. Offline mode shows filing review pending.
 
 For the baseline JSON and development suite:
@@ -30,7 +30,7 @@ For the baseline JSON and development suite:
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
-The expected base result is in [visible-output.json](docs/visible-output.json). The clean-environment data path uses the bundled case exclusively. This launch was exercised with an existing installed Python 3.13.7 environment, and a separate human README-only run is pending.
+The expected base result is in [visible-output.json](docs/visible-output.json). The clean-environment data path uses the bundled case exclusively. The [validation record](docs/validation-and-ai-use.md) distinguishes automated setup and launch from the independent human README-only run, which is pending. The lock targets Windows x64 and Python 3.13.
 
 ## Filing review
 
@@ -44,7 +44,7 @@ $env:GENAI_MODEL = Read-Host 'Purdue model ID'
 
 Use PowerShell 7 for `-MaskInput`. Variables are read from the launch environment. The example configuration lists names only. Get your key and an authorized model ID from the [Purdue RCAC guide](https://docs.rcac.purdue.edu/services/genai/api/). Click **Request Purdue GenAI Studio review** only when ready to send the displayed filing excerpts to Purdue. Download the review record before closing the session.
 
-On API failure, expand **Manual fallback**. Send the exact displayed system message and prompt to the approved model. Paste the raw response and actual tool/model name. Run the same guards, compare the result against the filing and cash schedule, enter your personal disposition, and download the record. An invalid packet remains invalid and downloadable. An admissible flagged item can defer committee use pending review. Neither route turns model language into accounting inputs.
+Personally reconcile the source before clicking the API button. Follow the [student review protocol](docs/purdue-review.md) to capture and challenge the actual response. On API failure, expand **Manual fallback**. Send the exact displayed system message and prompt to the approved model. Paste the raw response and actual tool/model name. Run the same guards, compare the result against the filing and cash schedule, enter your personal disposition, and download the record. An invalid packet remains invalid and downloadable. An admissible flagged item can defer committee use pending review. Neither route turns model language into accounting inputs.
 
 ## Data and repository map
 
@@ -54,4 +54,5 @@ On API failure, expand **Manual fallback**. Send the exact displayed system mess
 - `evidence_review.py` submits and validates filing-narrative interpretations.
 - `app.py` is the Streamlit interface and `test_capitalguard.py` verifies development behavior.
 - [Draft decision memo](docs/decision-memo.md) · [Validation and AI use](docs/validation-and-ai-use.md) · [Launch draft](docs/launch-post.md) · [Manifest](docs/submission-manifest.csv)
+- [Requirement compliance](docs/requirement-compliance.md) · [Project 1 feedback remediation](docs/project1-remediation.md) · [Adversarial review](docs/adversarial-review.md) · [Publication preflight](docs/publication-preflight.md)
 - The [locked workflow](docs/locked-changed-input-workflow.md) awaits student prediction and GitHub confirmation. Ordinary development scenarios are separate from that record.

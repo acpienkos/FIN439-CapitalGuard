@@ -1,0 +1,16 @@
+# Project 1 feedback remediation
+
+| Instructor feedback | CapitalGuard repair and evidence | Grading risk still open |
+|---|---|---|
+| Three to four bounded live drivers, defended ranges, reset and visible validation | Three controls backed by named scenarios and explicit additive/relative definitions. AppTest verifies restore; extreme stack cases maintain accounting identities. | Student should defend the inherited magnitudes and combined scenario limits. |
+| Causal low/base/high scenarios and funding feasibility | Named causal paths retain the same financing basis for comparison. Annual source waterfall and separate cash-floor/no-issuance/no-revolver cases expose dependence. | High case reaches the floor with no trough buffer; lower capex with unchanged growth remains an unverified execution assumption. |
+| Explain disagreement across valuation methods and terminal concentration | Signed explicit cash and terminal PV are displayed, and TV share is unavailable for nonpositive EV. Peer methods stay separate. | Exact-date bridge, asset value, peer comparability and durable return on capital are unresolved. |
+| Known-answer reconciliation against published training case | Damodaran Exxon case in `finance.known_answer`, executed by DCF test and independently hand-derived in validation. | Keep the limited arithmetic scope explicit. |
+| Genuine README-only human cold run | Standalone Git export, tested launch, dependency lock and bundled fixtures remove former private-file dependency. | A separate uncoached reviewer must record elapsed time, command, first failure and output. |
+| Reversal metrics, thresholds and evidence windows | Executive table links quantitative funding, price and portfolio policy thresholds to quarterly disclosure and decision-date windows. | Approve the policy and obtain current evidence before changing a real allocation. |
+| Eliminate inconsistent or stale inputs | One historical cutoff, USD/USDm contract, separate historical homebuyer comparison, dated excerpt validation, synthetic fixture visibly labeled. | September price and bridge remain historical and approximate; use would require new consistent inputs. |
+| Corrected transcripts for three videos | Manifest has transcript rows and evidence matrix tracks roles and limits. | Record and correct the genuine videos; no transcript drafted as evidence. |
+| Complete submission manifest | Fourteen rows validated; draft files and AI pointer named. | Add actual links, timing, access confirmations and commit references. |
+| Remove internal AI handoff language | Reader-facing app, memo and launch draft. Development statuses identify concrete evidence gaps. | Freeze and copyedit after actual evidence is available. |
+| Personally reconcile load-bearing input before AI review | [Source reconciliation protocol](purdue-review.md) traces distinct cash treatment and records a cited personal disposition. | The student must perform and attest to the reconciliation before running the reviewer. |
+| Preserve the strengths of the prior project | Withhold the unsupported valuation headline and test a real corporate–portfolio contradiction. Prepared locked workflow keeps independence. | Only student-authored GitHub precommit and actual output can close the locked requirement. |
