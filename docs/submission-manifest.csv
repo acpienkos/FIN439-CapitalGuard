@@ -1,15 +1,15 @@
 item,status,location,title,duration_or_as_of,timestamp_index,access_checked,frozen_commit,notes
-Repository,pending,../,CapitalGuard,,,pending,,Add GitHub permalink after publication
-Visible executed output,draft,visible-output.json,Offline base case,2026-09-10,,pending,,Use frozen GitHub permalink
-Decision memo,draft,decision-memo.md,CapitalGuard decision memo,,,pending,,Attach same frozen Markdown
-Validation and AI use,draft,validation-and-ai-use.md,Validation and AI use,,,pending,,Automated clean run complete; awaiting actual review locked test and human cold run
-Video 1,pending,,How CapitalGuard was built with AI,Max 6:00,,pending,,Unlisted or public YouTube
-Transcript Video 1,pending,,Corrected transcript 1,,,pending,,Prepare after genuine recording
-Video 2,pending,,Technical walkthrough,Max 10:00,,pending,,Unlisted or public YouTube
-Transcript Video 2,pending,,Corrected transcript 2,,,pending,,Prepare after genuine recording
-Video 3,pending,,Committee presentation,Max 8:00,,pending,,Running app at opening
-Transcript Video 3,pending,,Corrected transcript 3,,,pending,,Prepare after genuine recording
-Launch post,draft,launch-post.md,CapitalGuard launch draft,,,pending,,Attach frozen Markdown
-AI component and validation,draft,../evidence_review.py,Purdue API request_review validate and personal_disposition,,,pending,,Validation and traceable event disposition in docs/validation-and-ai-use.md
-Research evolution,not applicable,,Editions A and B,,,not applicable,,Private comparison under public instructions
-Optional deployed output,optional,,Deployment,,,not applicable,,Local app launch supported
+Repository,ready,https://github.com/acpienkos/FIN439-CapitalGuard,FIN439-CapitalGuard,,,pending,4eb82aeb77eef8e4cc5b354ddd6a20f399341818,Public repository; verify after push.
+Visible executed output,ready,https://github.com/acpienkos/FIN439-CapitalGuard/blob/4eb82aeb77eef8e4cc5b354ddd6a20f399341818/docs/visible-output.json,Offline base case,2026-09-10,,pending,4eb82aeb77eef8e4cc5b354ddd6a20f399341818,Dated deterministic output; offline AI status is pending by design.
+Decision memo,ready,https://github.com/acpienkos/FIN439-CapitalGuard/blob/4eb82aeb77eef8e4cc5b354ddd6a20f399341818/docs/decision-memo.md,CapitalGuard committee decision memo,,,pending,4eb82aeb77eef8e4cc5b354ddd6a20f399341818,Student approved both decisions.
+Validation and AI use,ready,https://github.com/acpienkos/FIN439-CapitalGuard/blob/4eb82aeb77eef8e4cc5b354ddd6a20f399341818/docs/validation-and-ai-use.md,Validation and AI use,,,pending,4eb82aeb77eef8e4cc5b354ddd6a20f399341818,"Includes genuine AI, source reconciliation and locked test evidence."
+Video 1,pending,,,,,pending,,"Not yet recorded; enter actual title, duration, URL and timestamp index."
+Transcript Video 1,pending,,,,,pending,,Create corrected transcript from actual Video 1.
+Video 2,pending,,,,,pending,,"Not yet recorded; enter actual title, duration, URL and timestamp index."
+Transcript Video 2,pending,,,,,pending,,Create corrected transcript from actual Video 2.
+Video 3,pending,,,,,pending,,Not yet recorded; must open with live app.
+Transcript Video 3,pending,,,,,pending,,Create corrected transcript from actual Video 3.
+Launch post,ready,https://github.com/acpienkos/FIN439-CapitalGuard/blob/4eb82aeb77eef8e4cc5b354ddd6a20f399341818/docs/launch-post.md,CapitalGuard — When a promising stock still fails the portfolio test,,,pending,4eb82aeb77eef8e4cc5b354ddd6a20f399341818,815-word draft; publishing is optional.
+AI component and validation,ready,https://github.com/acpienkos/FIN439-CapitalGuard/blob/4eb82aeb77eef8e4cc5b354ddd6a20f399341818/evidence_review.py,Purdue GenAI Studio filing narrative review,,,pending,4eb82aeb77eef8e4cc5b354ddd6a20f399341818,Functions request_review and validate; evidence and personal disposition in docs/validation-and-ai-use.md.
+Research evolution,not applicable,,Editions A and B,,,not applicable,,"Official capstone ruling: these are student-kept, not submitted."
+Optional deployed output,optional,,Deployment,,,not applicable,,Optional; local application launch is documented.
