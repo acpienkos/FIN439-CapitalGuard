@@ -93,6 +93,8 @@ def financing_sensitivity(case="base", drivers=Drivers()):
         ("$35bn policy floor", case, {"minimum_cash": 35000}),
         ("No assumed FY2027 term issue", case, {"debt_net_change": debt_without_2027}),
         ("No modeled revolver draw", case, {"revolver_limit": 0}),
+        ("Neither FY2027 term issue nor revolver draws", case,
+         {"debt_net_change": debt_without_2027, "revolver_limit": 0}),
     )
     reports = []
     for label, scenario, override in cases:

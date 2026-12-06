@@ -24,6 +24,8 @@ Development snapshot. Decision cutoff September 10, 2026. All modeled corporate 
 
 ## Bounds and policy rationale
 
+The [student's approval](student-financial-assumptions.md) covers classroom assumptions only. Funding, valuation, then portfolio limits and verified evidence must all clear before a direct position becomes eligible.
+
 - AWS growth ± overlays span −10 to +5 percentage points relative to the named scenario. The inherited AWS slowdown anchors −10 pp. The +5 pp end is an explicitly smaller upside stress. Other businesses retain their inherited revenue paths.
 - Gross margin ±1 pp and FY2027–30 capex ±10% use the inherited low/high magnitudes. The range is for causal stress analysis and has no probability calibration. Named scenarios can stack with overlays. For example, the low case's −10 pp AWS shift can combine with a further −10 pp. The app identifies the layers separately.
 - A 5% maximum direct position caps single-name risk. At an assumed 30% loss, a 5% position would cost 1.5% of NAV and violate the 1% loss budget. The tighter ceiling is 1% ÷ 30% = 3.33%. It becomes 5% when the assumed shock is 20%, before any other tighter constraint. The stress measures direct Amazon loss, so 10% aggregate issuer exposure could still magnify total issuer-driven losses.
@@ -42,10 +44,11 @@ The modeled year-end headroom is ending cash after securities sales and permitte
 | $35bn cash floor | −$21.35bn | FY2028 |
 | Without assumed $25bn FY2027 net term issuance | −$35.74bn | FY2028 |
 | Without modeled revolver draws | −$26.18bn | FY2028 |
+| Without assumed FY2027 term issuance or modeled revolver draws | −$50.44bn | FY2028 |
 
 The base schedule takes FY2026 net term debt of $89.246bn, using the $64.246bn cash-flow proxy and the subsequent $25.0bn notes. The FY2027 $25bn net issue is assumed and years after FY2027 assume net debt stays flat, implicitly rolling maturities. The base forces securities sales first at carrying value and includes at most $15bn of revolver balances, assuming renewal past the credit agreement's November 2028 maturity. The archived Q2 filing, Note 5, also identifies a $5bn short-term line maturing October 2026 and a $17.5bn single-draw term loan with a September 30, 2026 draw deadline. The model excludes them as persistent forecast funding and does not establish whether they were ultimately utilized. The case does not model covenants, refinancing spreads by maturity, every fee or local cash restrictions.
 
-Low combines slower AWS monetization, margin pressure and elevated infrastructure outlays. Base assumes installed capacity begins paying off as subsequent capex normalizes. High combines better margins and lower future capex while preserving sales growth. That is a favorable efficiency hypothesis, not a demonstrated operating commitment. It clears the cash floor with zero trough cushion to the model's tolerance. Scenarios hold the financing schedule fixed to isolate the operating differences. The funding diagnostics show how that common assumption matters.
+Low combines slower AWS monetization, margin pressure and elevated infrastructure outlays. Base assumes installed capacity begins paying off as subsequent capex normalizes. High combines better margins and lower future capex while preserving sales growth. That is a favorable efficiency hypothesis, not a demonstrated operating commitment. It clears the cash floor with zero trough cushion to the model's tolerance. Scenarios hold the financing schedule fixed to isolate the operating differences. The funding diagnostics remove each assumed source separately and both together, while retaining FY2026 financing. The combined sensitivity is a model rerun and need not equal the sum of the standalone impacts.
 
 The diagnostic DCF uses an inherited date and a prorated stub, sustained positive terminal operating cash, and an assumed normalization of reinvestment. Because discounted explicit FCFF is negative, the ratio of terminal PV to positive enterprise value exceeds 100%. It is a concentration diagnostic. The peer comparisons apply different businesses' multiples to Amazon. A narrower peer result would still need period, growth, risk, lease and strategic-asset adjustments before it could define an investable range.
 

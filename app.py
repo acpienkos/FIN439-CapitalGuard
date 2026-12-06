@@ -125,7 +125,7 @@ with committee:
         st.warning("Independent blockers · " + " · ".join(row["decision_area"] for row in blocked))
     else:
         st.info("The modeled case passes eligibility. Sizing and committee-use approval remain separate decisions.")
-    st.caption("Dated filing and price evidence feeds a model calculation. Policy limits are provisional and portfolio holdings are synthetic.")
+    st.caption("Dated filing and price evidence feed a model calculation. The analyst approved the classroom policies. Portfolio holdings are synthetic and final recommendations await personal sign-off.")
     with st.expander("How to read this decision"):
         st.write("Corporate finance projects annual cash after modeled financing. Portfolio eligibility reads the weakest year against the funding rule, then tests valuation evidence and the portfolio mandate. Evidence & validation shows what still prevents approval of the system.")
     st.markdown("#### Reopen the review only after these checks clear")
@@ -206,7 +206,7 @@ with corporate_tab:
              "Funding": "Pass" if row["funding_feasible"] else "Breach"}
             for row in financing_sensitivity(active_scenario, drivers)
         ], hide_index=True)
-        st.write("The $25bn floor is an analyst liquidity buffer. The model assumes a $15bn revolver with renewal beyond November 2028, retains assumed $25bn FY2027 term financing in the selected case and omits shorter facilities. Funding gaps after modeled financing indicate limited flexibility, not a missed payment or a default probability.")
+        st.write("The $25bn floor is an analyst liquidity buffer. The model assumes a $15bn revolver with renewal beyond November 2028, retains assumed $25bn FY2027 term financing in the selected case and omits shorter facilities. The tests remove the assumed FY2027 issue, revolver access, and both together. Funding gaps after modeled financing indicate limited flexibility, not a missed payment or a default probability.")
     st.subheader("Valuation evidence")
     valuation = result["valuation"]
     if valuation:

@@ -145,6 +145,13 @@
       "minimum_headroom_usdm": -26184.33148894611,
       "funding_feasible": false,
       "accounting_valid": true
+    },
+    {
+      "case": "Neither FY2027 term issue nor revolver draws",
+      "trough_year": 2028,
+      "minimum_headroom_usdm": -50442.8147389461,
+      "funding_feasible": false,
+      "accounting_valid": true
     }
   ],
   "valuation_core_diagnostic": {

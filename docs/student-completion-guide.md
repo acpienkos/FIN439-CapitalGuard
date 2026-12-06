@@ -21,7 +21,9 @@ git ls-remote origin refs/heads/main
 3. An existing `origin` may already be configured. Inspect its URL before replacing or pushing it. Confirm the full hash from `git rev-parse HEAD` matches GitHub. Save its permalink as the code baseline. If you subsequently change the approved policy or model, finalize and publish that new baseline before writing the locked prediction.
 4. Schedule the cold run now. The reviewer should get only the README permalink and ordinary repository access. Steps 2 and 3 below can proceed while reviewer timing is arranged.
 
-## 2. Approve the policy and reconcile one material filing input yourself
+## 2. Check the recorded policy approval and reconcile one material filing input yourself
+
+The [seven classroom policy decisions](student-financial-assumptions.md) are recorded from your written approval. Use the steps below for the independent filing reconciliation and for any later policy revision.
 
 - Read the evidence ledger, memo and Portfolio eligibility view. Write your own reasoning for the decision cutoff, corporate cash floor, cash-funded sleeve, horizon, reserve, direct and look-through caps, stress loss budget, and margin-of-safety rule. Keep source findings, hypothetical policy and synthetic fixture assumptions distinct. Choose whether you approve these parameters for a **classroom decision aid**. If you change a policy value, update app and documentation consistently, run the tests, and freeze a fresh baseline.
 - Before any filing reviewer call, open the original [Amazon Q2 10-Q](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm). Use the cash-flow statement and related notes to compare a material cash use or financing item with `coursework/data/financial-review-inputs.csv`, `coursework/config.py` and the funding schedule in `coursework/model.py`. Check the reporting period, cash vs. commitment, sign and USD millions conversion. Confirm whether it belongs in the forecast, the point-in-time equity bridge, both under consistent treatment, or neither. Use the [Purdue review protocol](purdue-review.md) for source locations.

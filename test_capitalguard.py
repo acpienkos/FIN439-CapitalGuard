@@ -137,13 +137,17 @@ class FinancialTests(unittest.TestCase):
 
 class StressAndInputTests(unittest.TestCase):
     def test_cash_floor_and_financing_dependence(self):
-        selected, low_floor, high_floor, no_issue, no_revolver = financing_sensitivity()
+        selected, low_floor, high_floor, no_issue, no_revolver, neither = financing_sensitivity()
         self.assertAlmostEqual(selected["minimum_headroom_usdm"], -11184.33148894611)
         self.assertGreater(low_floor["minimum_headroom_usdm"], selected["minimum_headroom_usdm"])
         self.assertLess(high_floor["minimum_headroom_usdm"], selected["minimum_headroom_usdm"])
         self.assertLess(no_issue["minimum_headroom_usdm"], selected["minimum_headroom_usdm"])
         self.assertAlmostEqual(no_revolver["minimum_headroom_usdm"] - selected["minimum_headroom_usdm"], -15000)
-        self.assertTrue(all(row["accounting_valid"] for row in (selected, low_floor, high_floor, no_issue, no_revolver)))
+        self.assertLess(neither["minimum_headroom_usdm"], no_issue["minimum_headroom_usdm"])
+        self.assertLess(neither["minimum_headroom_usdm"], no_revolver["minimum_headroom_usdm"])
+        self.assertFalse(neither["funding_feasible"])
+        self.assertTrue(all(row["accounting_valid"] for row in
+                            (selected, low_floor, high_floor, no_issue, no_revolver, neither)))
 
     def test_stacked_driver_extremes_remain_accounting_valid(self):
         for case in ("low", "base", "high"):

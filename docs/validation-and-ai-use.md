@@ -22,6 +22,10 @@ The deterministic base output is [visible-output.json](visible-output.json). It 
 
 Decision attribution groups the actual base blockers into issuer funding, valuation and portfolio evidence. A new regression test clears funding in an isolated fixture and verifies that the other two blockers and the 0% allocation remain. The earlier contradiction and positive-control tests isolate the effect of funding with the other gates satisfied. These checks are distinct from the designated locked experiment. See the [Phase 3 suite](phase3-tests.txt) and [three-perspective review](phase3-adversarial-review.md).
 
+## Phase 5 approval and ordinary financing sensitivity
+
+The student provided written [approval of all seven classroom financial policies](student-financial-assumptions.md), including stress testing each financing source and both together. The combined ordinary development sensitivity produced FY2028 headroom of **−$50.44bn**, with accounting checks passing and the funding threshold breached. All 30 ordinary tests passed against the updated visible output. The baseline, numerical policy thresholds and draft decisions remain unchanged. This sensitivity is separate from the designated Locked Changed-Input experiment. It does not document personal source reconciliation, an actual AI review or approval of either final recommendation.
+
 ## Material AI-use record
 
 On December 5, 2026, OpenAI Codex assisted with the project audit, architecture, financial integration, implementation, adversarial QA, visual inspection, decision attribution, evidence selection, development tests and preparation of student guides and rehearsal outlines. The specific model version was not exposed in this work session. Deterministic comparisons in the suite and the published training check constrain those contributions. Andrew Pienkos's personal financial reconciliation and challenge remain pending.
@@ -36,5 +40,5 @@ The configured in-app route is Purdue GenAI Studio, with the actual model ID sup
 |---|---|
 | Locked Changed-Input Record | Awaiting the student's AI-off prediction and published GitHub commit. The designated change and run have not occurred. [Protocol](locked-changed-input-workflow.md) |
 | README-only independent human cold run | Pending. Record machine, exact commands, elapsed time, first failure, resolution and visible result. Existing development testing does not fulfill this item. |
-| Mandate and source sign-off | Student review pending for scenario bounds, cash-use reconciliation, reserve eligibility, look-through, stress severity and valuation threshold. |
+| Assumption approval and source sign-off | Seven classroom financial policies approved by the student. Personal filing reconciliation and final recommendation sign-off remain pending. |
 | Submission verification | Awaiting final rubric instructions, frozen manifest permalinks, recordings, corrected transcripts, access checks and Brightspace receipt. |
