@@ -68,6 +68,19 @@ py -3.13 --version
 ```
 Expected: Python 3.13.x. If `py` is not recognized, install Python 3.13 with the launcher and reopen VS Code. If only `python` is available, use it below only after `python --version` confirms 3.13.x.
 
+If both `python` and `py` are not recognized, first check for an existing installation before installing another copy. In PowerShell, run `Get-Command python,py,uv -ErrorAction SilentlyContinue` and `uv python list --only-installed`. If `uv` lists an installed Python version compatible with the dependencies, use that managed interpreter directly to create `.venv`; it need not be added to PATH. For example, if the listing includes Python 3.14:
+
+```powershell
+uv venv --python 3.14 .venv
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+```
+
+The commands above install the authoritative direct dependencies from `requirements.txt`. `requirements-lock.txt` records the tested Python 3.13 environment; do not use it as a substitute for `requirements.txt` when using another compatible Python version.
+
+If no compatible Python is listed, install 64-bit Python 3.13 from [python.org](https://www.python.org/downloads/windows/) or Windows Package Manager with `winget install Python.Python.3.13`. In the installer, enable **Add python.exe to PATH** and include the Python launcher if offered. Close and reopen VS Code after installation, then check `py -3.13 --version` or `python --version` again. A terminal already open during installation keeps its old PATH.
+
+If Python is installed but commands still fail, use Windows Settings to find **Manage app execution aliases** and turn off Store aliases for `python.exe`/`python3.exe` if they intercept the command. Then repair Python from **Installed apps → Python 3.13 → Modify** and enable PATH/launcher options, or add the actual Python install folder and its `Scripts` subfolder to the user `Path` in **Edit environment variables for your account**. Open a new terminal afterward. As a temporary workaround, create `.venv` using the full path to the installed `python.exe`; do not add `.venv` itself to permanent PATH.
+
 ## Install dependencies
 
 From the verified project root, create a virtual environment and invoke its Python executable directly. This works in PowerShell and Command Prompt and does not require activation or PowerShell scripts. `requirements.txt` is the authoritative direct dependency file; `requirements-lock.txt` records the tested Windows/Python environment.
@@ -108,6 +121,7 @@ Optional ordinary checks:
 - **`requirements.txt` missing / “could not open requirements file”:** Wrong folder or only a README was downloaded. Open the extracted/cloned project root in VS Code. Repeat `Get-Location`/`Test-Path` or `cd`/`dir` checks above.
 - **Wrong working directory:** Change to the actual folder. PowerShell example: `cd "$HOME\Downloads\FIN439-CapitalGuard-main"`. Command Prompt example: `cd /d "%USERPROFILE%\Downloads\FIN439-CapitalGuard-main"`. Substitute your actual extraction location, then verify both files.
 - **`py` unrecognized:** Install Python 3.13 with the launcher; restart VS Code. Or use `python` only if `python --version` confirms 3.13.x.
+- **`python` and `py` both missing:** Check `uv python list --only-installed` for an installed Python compatible with the dependencies and use the `uv venv`/`uv pip` commands above. Otherwise install Python 3.13, enable PATH and the launcher in setup, and reopen VS Code. If already installed, check Windows app execution aliases and repair the user PATH as described above.
 - **Missing Streamlit/package:** Ensure installation finished successfully, then run `.venv\Scripts\python.exe -m pip install -r requirements.txt` from the repository root. Do not use another Python's `pip`.
 - **Port 8501 occupied:** Stop the other server with Ctrl+C, or run `.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502` and open http://127.0.0.1:8502.
 - **Git: Clone absent:** Install Git for Windows and restart VS Code, or use ZIP method A.
