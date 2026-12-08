@@ -63,3 +63,11 @@ The diagnostic DCF uses an inherited date and a prorated stub, sustained positiv
 | 1 | Cash use or debt issuance double-counted, omitted, or admitted at the wrong date. | Personally reconcile Q2 and subsequent items to the forecast and bridge. Stop or revise if the disposition is unresolved. |
 | 2 | Valuation subtotal promoted to investable equity value. | Reconcile signed FCFF and terminal reinvestment, compare peers on definitions, and withhold a positive position when a supported range is absent. |
 | 3 | Portfolio scope, inputs or dated contract are wrong. | Reject entity/date/currency/unit mismatches. Independently verify actual reserve availability, holdings and stress assumptions before sizing a position. |
+
+## Video links and transcript provenance
+
+- [Video 1 — Building with AI](https://youtu.be/pHQtCYyt7n0), 5:59; transcript: `transcript-video-1.txt`.
+- [Video 2 – Technical Walkthrough](https://youtu.be/OPAy9S3k8Uw), 9:50; transcript: `transcript-video-2.txt`.
+- [Video 3 – Investment Committee Presentation](https://youtu.be/OfsWtj6UYyU), 6:38; transcript: `transcript-video-3.txt`.
+
+The student supplied script-derived transcript PDFs and confirms reading each script word for word. Their exact text is preserved in the plain-text files with that provenance note. Anonymous watch-page requests returned HTTP 200 and YouTube player metadata advertised English auto-generated captions; player metadata reports the initial state as OFF_RECOMMENDED. This does not prove signed-out playback, a visible webcam or live application, or corrected caption accuracy. No segment indices were present in the supplied transcript PDFs. The student must complete those manual checks before the manifest is final.

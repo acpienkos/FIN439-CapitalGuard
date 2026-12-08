@@ -1,0 +1,104 @@
+TRANSCRIPT METADATA — NOT SPOKEN
+Title: FIN 43900 Capstone – CapitalGuard | Video 3: Investment Committee Presentation
+Duration: 6:38
+Video: https://youtu.be/OfsWtj6UYyU
+Source and verification: Student-supplied script-based transcript; presenter confirms the script was read word for word. Audio and YouTube captions have not been independently checked. No segment timestamps were supplied.
+
+SPOKEN TRANSCRIPT
+Hi, my name is Andrew Pienkos, and today I will be presenting my final recommendations for
+CapitalGuard.
+I used OpenAI Codex to help develop, test, and document the application, and Purdue GenAI
+Studio to interpret financial disclosures.
+I personally reviewed the financial assumptions and evidence and made the final decisions. This
+project is for educational purposes and is not investment advice.
+After reviewing the results, my recommendation is to make no new direct investment in Amazon
+within our hypothetical $100,000 portfolio, which has a minimum five-year investment horizon.
+I would also recommend making further revisions to CapitalGuard before approving it for
+committee use.
+There are three main reasons behind my investment decision: concerns about Amazon's
+projected funding requirements, uncertainty surrounding its valuation, and limitations in our
+portfolio evidence.
+I want to walk through each of these and explain what would need to change for me to reconsider
+my recommendation.
+Starting with the corporate financials, one of my biggest concerns is Amazon's ability to fund its
+projected operations and investments.
+As you can see here, under the base scenario, Amazon falls approximately $11.18 billion below
+our hypothetical $25 billion minimum cash requirement in 2028.
+Even under the more favorable high scenario, Amazon meets the minimum requirement but has
+no additional cash cushion at its weakest point.
+What concerns me even more is the company's reliance on assumed future financing.
+If we remove both the assumed future term debt issuance and revolver borrowing, the projected
+funding shortfall increases to approximately $50.44 billion.
+That does not mean I expect Amazon to become insolvent, but it does highlight how important
+financing availability is to this forecast.
+My second concern is valuation.
+The DCF produces a diagnostic core valuation of $39.05 per share, compared with our historical
+reference price of $251.89.
+At first glance, that might suggest Amazon is significantly overvalued, but I do not think the
+evidence supports drawing that conclusion.
+
+Over 100% of operating enterprise value comes from the terminal value because the discounted
+cash flows during the explicit forecast period are negative. We also lack a fully supported
+valuation of Amazon's strategic assets.
+On top of that, the comparable-company analysis produces substantially different results
+depending on the method used.
+Given these limitations, I am not comfortable establishing a fair-value range that would justify
+purchasing the stock.
+Moving over to the portfolio, I wanted to distinguish between how much Amazon we could
+theoretically purchase and how much we should actually purchase.
+If we assume a 30% decline in Amazon's share price and limit the loss from the direct position to
+1% of the portfolio, we could theoretically invest approximately 3.33%, or $3,333.
+However, we also need to consider that our hypothetical portfolio already has 3.4% indirect
+exposure to Amazon through a synthetic diversified fund.
+We are not starting from zero exposure, and purchasing Amazon directly would increase our
+existing concentration.
+Given the funding concerns, valuation uncertainty, and lack of verified portfolio evidence, I do not
+believe taking on that additional exposure is justified.
+For now, I would maintain the existing hypothetical diversified allocation without adding a direct
+Amazon position.
+One of the more interesting parts of this project was testing whether stronger AWS growth could
+change my recommendation.
+Before running the experiment, I independently developed my prediction and had it committed to
+GitHub.
+After I authorized the experiment, Codex ran the deterministic model with AWS growth increased
+by five percentage points, while keeping everything else constant.
+I expected both the funding position and valuation to improve, but the funding results were
+actually better than I anticipated.
+The funding shortfall was completely eliminated,
+and the diagnostic valuation increased to $51.05 per share.
+What I found particularly interesting was that, despite these improvements, the investment
+recommendation did not change.
+Amazon still relied on revolver borrowing, had no additional cash cushion at its weakest point, and
+lacked a defensible valuation range.
+I also made a mistake in my original prediction by expecting the minimum cash floor to increase. I
+now understand that the $25 billion cash floor is a fixed policy assumption rather than something
+that changes with financial performance.
+This experiment reinforced one of the main ideas behind CapitalGuard: an improvement in one
+area does not necessarily make a company a suitable investment.
+
+Now, that does not mean I would rule out investing in Amazon permanently. There are several
+things that could change my recommendation.
+I would revisit the decision following Amazon's next quarterly filing and review any additional
+financing disclosures.
+First, I would want to see an updated five-year forecast that meets the minimum cash requirement
+in every forecast year, supported by credible financing assumptions.
+Second, I would need a defensible valuation range, with Amazon's share price trading at least
+20% below the low end of that range.
+Finally, I would need verified portfolio holdings that satisfy our investment constraints.
+These include maintaining at least 10% in liquid reserves, limiting direct Amazon exposure to 5%,
+limiting aggregate Amazon exposure to 10%, and limiting losses from the direct position to 1% of
+the portfolio under a 30% decline in Amazon's share price.
+As for the system itself, I am encouraged by the results. CapitalGuard reproduces a published
+valuation benchmark, passes 34 automated tests, and incorporates validation checks and human
+review of its AI-generated outputs.
+However, I still want an independent user to reproduce the results using only the README, and I
+would want stronger financial evidence before relying on the system for actual investment
+decisions.
+So, my final financial recommendation is to make no new direct investment in Amazon,
+and my recommendation to the committee is to revise CapitalGuard before approving it for
+investment decision use.
+Ultimately, I think the biggest strength of this system is that it recognizes when there is not enough
+evidence to justify an investment.
+Sometimes, the best financial decision is to wait until you have better information rather than force
+a recommendation based on incomplete evidence.
+Thank you.

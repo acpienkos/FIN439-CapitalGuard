@@ -4,7 +4,7 @@
 
 - Public repository: https://github.com/acpienkos/FIN439-CapitalGuard. The current verified commit is the latest `main` on GitHub; run `git rev-parse HEAD` and `git ls-remote origin refs/heads/main` to confirm the exact synchronized hash.
 - Local repository: `%USERPROFILE%\Documents\Codex\CapitalGuard`. Previous Project 1 and Project 2 submissions were not modified.
-- Approved recommendations: **0% new direct AMZN exposure** and **Revise before committee use**. The student personally approved both. The independent README-only cold run, actual videos/transcripts, final manifest completion and Brightspace receipt remain outstanding.
+- Approved recommendations: **0% new direct AMZN exposure** and **Revise before committee use**. The student personally approved both. The three YouTube videos and student-supplied script-derived plain-text transcripts are present. Independent cold run, logged-out visual/playback check, caption correction, exact video timestamp indices, final manifest verification and Brightspace receipt remain outstanding.
 - Do not make another Purdue API request or rerun the designated Locked Changed-Input experiment. Its prediction and full record are published and preserved.
 
 ## Launch and ordinary checks
@@ -33,10 +33,9 @@ The actual AI review and human dispositions, source reconciliation, seven policy
 
 ## Exact next steps
 
-1. Send [cold-run request](cold-run-request.md) with only the public README to an independent person. Preserve their real observations using the blank `docs/evidence-templates/human-cold-run.md`; publish a completed record only after they perform the run.
-2. Record the three face-on-camera videos using [speaking scripts and screen cues](video-speaking-scripts.md) and the [outlines](video-outlines.md): targets 5:20 / 8:45 / 6:40; hard limits 6 / 10 / 8 minutes; Video 3 opens with the live app.
-3. Upload actual recordings Public or Unlisted with captions. Correct actual transcripts to `docs/transcript-video-1.txt`, `-2.txt`, and `-3.txt`. Scripts are not transcripts.
-4. Fill actual YouTube URLs, durations, timestamp indices, signed-out access and frozen commit in `docs/submission-manifest.csv`. Run `./tools/capstone.ps1 status` and `links`; manually play the videos and review captions.
-5. In Brightspace’s official FIN 43900 Capstone final assignment, attach the same frozen `docs/decision-memo.md` and `docs/validation-and-ai-use.md`, plus required launch post/manifest/transcripts and links. Verify each item and save the real submission receipt. Check Brightspace for exact assignment fields/deadline.
+1. Send [cold-run request](cold-run-request.md) with only the public README to an independent person. Preserve their real observations using `docs/evidence-templates/human-cold-run.md`; publish a completed record only after they perform the run.
+2. In a signed-out browser, play all three links in the README; check face/disclosures, English captions, and that Video 3 opens on the live app. Review each supplied transcript against the actual captions/audio, correct material terms, and add exact timestamp indices.
+3. Complete `docs/submission-manifest.csv` with observed access/caption results, timestamp indices and final frozen file links. Run `./tools/capstone.ps1 status` and `links`, then push the genuine final evidence. The automated tools are not substitutes for playback.
+4. In Brightspace’s official FIN 43900 Capstone final assignment, attach the frozen `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`, `docs/submission-manifest.csv`, and the three transcript files. Enter the public repository and YouTube links where requested. Verify each item and save the real receipt; check Brightspace for exact fields/deadline.
 
 The chronological [final student checklist](final-student-submission-checklist.md) is the authoritative local workflow. The decision memo, requirement matrix and Project 1 remediation matrix explain the financial conditions and completed criteria. Keep hypothetical policy separate from historical facts, and never present the synthetic portfolio as verified holdings.

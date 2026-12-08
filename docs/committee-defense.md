@@ -1,6 +1,6 @@
 # Committee defense preparation
 
-Answer in your own words. The student has approved the final committee decisions; explain the financial rationale and conditions personally on camera. The answers reflect the completed student source reconciliation, actual Purdue review and locked test. The independent human cold run and videos remain pending.
+Answer in your own words. The student has approved the final committee decisions; explain the financial rationale and conditions personally on camera. The answers reflect the completed student source reconciliation, actual Purdue review and locked test. The three videos have been uploaded and student-supplied transcripts are present; the independent README-only cold run, video playback/visual checks, caption correction and timestamp indexing remain pending.
 
 | # | Question | Evidence-based response |
 |---|---|---|

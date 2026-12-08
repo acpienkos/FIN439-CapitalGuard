@@ -1,6 +1,6 @@
 # CapitalGuard video speaking outlines
 
-These are concise rehearsal outlines; the companion [speaking scripts and exact screen cues](video-speaking-scripts.md) add conversational prompts. They are not transcripts. Show your face, use your own words, and use the same frozen code and numbers in all three recordings. The independent README-only cold run remains pending; describe it as pending unless genuine evidence is completed first.
+These are pre-recording rehearsal outlines; the companion [speaking scripts and screen cues](video-speaking-scripts.md) add conversational prompts. The three uploaded videos and supplied transcripts are linked in the README. These outlines are not transcripts and their estimated section times are not recording timestamps. The independent README-only cold run remains pending; describe it as pending unless genuine evidence is completed first.
 
 ## Opening disclosure for each video
 

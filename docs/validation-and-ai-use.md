@@ -48,11 +48,23 @@ The [completed record](locked-changed-input-record.md) provides the unchanged pr
 
 ## Final ordinary regression and documentation checks
 
-The final ordinary development suite passed **34 tests** using Windows x64 CPython 3.13.7 and the isolated dependency set with Streamlit 1.66.0. The actual captured output is [phase-final-tests.txt](phase-final-tests.txt). Automated link validation checked 113 internal Markdown references with none unresolved; `git diff --check` passed. These are automated checks, not the independent human README-only run. No Purdue request and no designated locked experiment were executed during this finalization.
+The previously recorded isolated suite passed **34 tests** and the internal link check covered 113 Markdown references. On December 8, 2026, the 34-test suite was rerun successfully with Windows x64 CPython 3.13.7 from the already-installed Project 1 runtime; the dependency checker confirmed all 35 `requirements-lock.txt` pins in that runtime. The repository-local `capstone.ps1 test` helper could not run because CapitalGuard has no `.venv`, so the same unittest suite was invoked directly. This is not a fresh-install test or the independent human README-only run. `git diff --check` passed. No Purdue request and no designated locked experiment were executed during this finalization.
 
 ## Final committee decisions — personal approval
 
 After reviewing the locked experiment and its reflection, Andrew Pienkos personally approved two separate decisions on December 6, 2026 (UTC): (1) **0% new direct AMZN exposure**, supported by the base modeled funding shortfall, absence of a defensible valuation range, and unverified synthetic portfolio evidence; and (2) **Revise before committee use**, because the system has meaningful integration and validation but still needs an independent human README-only run and stronger evidence for live use. The thresholds and reconsideration conditions are recorded in the [decision memo](decision-memo.md). These approvals do not convert modeled sensitivities or synthetic inputs into historical facts.
+
+## Video and transcript evidence (December 8, 2026)
+
+| Video | YouTube title / presenter supplied runtime | Plain-text transcript | Verified here | Still unverified |
+|---|---|---|---|---|
+| [Video 1](https://youtu.be/pHQtCYyt7n0) | FIN 43900 Capstone — CapitalGuard | Video 1: Building with AI / 5:59 | Anonymous watch page HTTP 200; oEmbed title and author; English auto-caption track advertised in player metadata (initial state reported OFF_RECOMMENDED) | Signed-out playback, on-screen face/visuals, whether captions display when the player opens, caption accuracy, exact required-moment timestamps |
+| [Video 2](https://youtu.be/OPAy9S3k8Uw) | FIN 43900 Capstone – CapitalGuard | Video 2: Technical Walkthrough / 9:50 | Anonymous watch page HTTP 200; oEmbed title and author; English auto-caption track advertised in player metadata (initial state reported OFF_RECOMMENDED) | Signed-out playback, on-screen face/visuals, whether captions display when the player opens, caption accuracy, exact required-moment timestamps |
+| [Video 3](https://youtu.be/OfsWtj6UYyU) | FIN 43900 Capstone – CapitalGuard | Video 3: Investment Committee Presentation / 6:38 | Anonymous watch page HTTP 200; oEmbed title and author; English auto-caption track advertised in player metadata (initial state reported OFF_RECOMMENDED) | Signed-out playback, face visibility, live-app opening, whether captions display when the player opens, caption accuracy, exact required-moment timestamps |
+
+The runtimes above were provided by the student and match the student-supplied transcript PDFs; YouTube oEmbed does not supply video duration. Each plain-text transcript was extracted from a supplied PDF whose note says the presenter confirmed reading the script word for word. The spoken text has not been independently compared with the audio or the auto-captions. A simple anonymous request to YouTube’s caption-text endpoint returned an empty body, so no automated caption correction or time alignment is claimed. The video links and visible titles are real; this is not a signed-out human playback test.
+
+The capstone limits are 6:00, 10:00 and 8:00 respectively; the supplied durations are within those limits. Exact timestamp indices cannot be derived from the submitted transcript PDFs, which include only total runtime. The student must check each player, verify visible requirements and captions, and add timestamp indices before treating the manifest as final.
 
 ## Open evidence
 
@@ -61,4 +73,4 @@ After reviewing the locked experiment and its reflection, Andrew Pienkos persona
 | Locked Changed-Input Record | Documented, including publicly verified pre-run prediction, Codex-operated deterministic execution under student authorization, restoration and student reflection. [Record](locked-changed-input-record.md) |
 | README-only independent human cold run | Pending. Record machine, exact commands, elapsed time, first failure, resolution and visible result. Existing development testing does not fulfill this item. |
 | Assumption, reconciliation and recommendation approvals | Seven hypothetical policies, designated source reconciliation, 0% new direct AMZN action and Revise before committee use are personally approved. |
-| Submission verification | The official published brief/checklist were reviewed. Still needs final commit permalinks, actual recordings/transcripts, anonymous access checks, Brightspace attachment verification and receipt. |
+| Submission verification | The official published brief/checklist were reviewed. Videos and student-supplied transcripts are present. Still needs manual logged-out playback/visual review, caption correction, exact time indices, final manifest/access checks, independent cold-run evidence, Brightspace attachment verification and receipt. |

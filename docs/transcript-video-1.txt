@@ -1,0 +1,83 @@
+TRANSCRIPT METADATA — NOT SPOKEN
+Title: FIN 43900 Capstone — CapitalGuard | Video 1: Building with AI
+Duration: 5:59
+Video: https://youtu.be/pHQtCYyt7n0
+Source and verification: Student-supplied script-based transcript; presenter confirms the script was read word for word. Audio and YouTube captions have not been independently checked. No segment timestamps were supplied.
+
+SPOKEN TRANSCRIPT
+Hi, my name is Andrew Pienkos, and for my final capstone project, I developed CapitalGuard.
+I used OpenAI Codex to assist with building, testing, and documenting the application, and Purdue GenAI
+Studio to interpret financial disclosures.
+I personally reviewed the financial assumptions and evidence and made the final decisions. This project is for
+educational purposes and is not investment advice.
+CapitalGuard connects corporate financial analysis with portfolio investment decisions.
+My financial recommendation is to initiate no new direct investment in Amazon, and my separate
+recommendation is to revise the system before committee use.
+Rather than starting from scratch, I built upon my previous two major projects. My first project focused on
+Amazon's corporate financial analysis and valuation, while my second focused on portfolio management and
+investment constraints.
+I wanted to connect these concepts because a company can appear attractive from a valuation perspective
+without necessarily being an appropriate investment.
+Codex helped me adapt my previous financial models, connect the components in Python, develop the
+application interface, and create validation tests.
+My responsibility was evaluating the financial reasoning behind the system.
+One of my main responsibilities was establishing the financial assumptions and investment constraints.
+As you can see here, the corporate finance component identifies a funding shortfall of approximately $11.18
+billion, which directly prevents the portfolio from approving a new investment in Amazon.
+I approved a hypothetical $100,000 portfolio with a minimum five-year investment horizon.
+I also established a stress scenario involving a 30% decline in Amazon's share price and limited the loss from
+the direct position to 1% of the portfolio.
+This produces an illustrative position-sizing ceiling of 3.33%. However, having the capacity to make an
+investment does not necessarily mean that we should make it.
+Another important part of the project was personally verifying the financial data rather than simply accepting
+what the AI produced.
+For example, in Note 2 of Amazon's quarterly filing, Amazon disclosed a subsequent $21.3 billion investment
+in OpenAI.
+This transaction was also discussed in management's discussion and analysis, creating a potential
+double-counting issue.
+
+After reviewing both sections, I determined that they described the same payment rather than two separate
+investments.
+I then identified $39.767 billion of historical investing outflows in this category during the first six months of
+2026.
+I approved combining these historical investing outflows with the subsequent $21.3 billion payment, counting
+that payment only once.
+I also acknowledged that this does not necessarily represent all investment spending for the year.
+Additionally, I excluded an uncertain strategic-asset valuation adjustment because I could not fully reconcile it.
+I would rather acknowledge a limitation than introduce an unsupported valuation assumption.
+The generative AI component was designed to interpret financial disclosures and determine whether different
+passages describe the same economic event.
+This is useful because interpreting financial language requires more than simply performing a calculation.
+The first AI response encountered two problems. It returned information in a format that the original parser
+could not process, and the updated validation system identified that it had incorrectly grouped Amazon's debt
+issuance with its OpenAI investment.
+A subsequent response separated these events and passed the updated validation checks when replayed.
+I then personally reviewed the AI's interpretations.
+I agreed that the OpenAI disclosures referred to the same payment.
+However, I did not assume that the debt issuance directly financed that payment because the filing did not
+establish that relationship.
+This demonstrates why I included validation checks and human judgment rather than allowing the AI to
+independently determine the financial recommendation.
+Finally, I conducted a sensitivity experiment to evaluate how stronger AWS revenue growth would affect the
+financial recommendation.
+I independently developed my prediction, which Codex published to GitHub.
+As these timestamps demonstrate, the prediction was committed before the experiment was conducted.
+After I authorized the experiment, Codex operated the deterministic model, increasing AWS growth by five
+percentage points while holding the other assumptions constant.
+I predicted that stronger AWS growth would improve Amazon's funding position and valuation, but the funding
+results were better than I expected.
+Funding headroom improved from negative $11.18 billion to zero, while the diagnostic valuation increased
+from $39.05 to $51.05 per share.
+Although the funding requirement passed, the overall investment recommendation remained unchanged
+because the other requirements were still unresolved.
+One mistake in my prediction was that I expected the minimum cash floor to increase.
+I now understand that the $25 billion cash floor is a fixed policy constraint rather than an outcome that changes
+with financial performance.
+
+I was also concerned that the improved scenario still relied on revolver borrowing and had no additional cash
+cushion at its weakest point.
+This reinforced my belief that a favorable change in one financial metric should not automatically justify an
+investment.
+My biggest takeaway from this project is that AI can be extremely useful in developing financial analysis tools,
+but it does not replace independent financial judgment, source verification, or risk management.
+Thank you.

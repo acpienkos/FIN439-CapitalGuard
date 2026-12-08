@@ -1,35 +1,39 @@
-# Final student completion checklist
+# Final student completion checklist — updated December 8, 2026
 
-This separates published material from genuine evidence only Andrew can create. The final committee decisions and classroom assumptions are approved; do not repeat those decisions unless you want to revise them.
+This checklist distinguishes published work from evidence only the student or an independent reviewer can supply. Both committee decisions and the classroom policy assumptions are personally approved. Do not rerun or alter the locked experiment.
 
-## Published project
+## Published project and recordings
 
 - Repository: https://github.com/acpienkos/FIN439-CapitalGuard
 - README: https://github.com/acpienkos/FIN439-CapitalGuard/blob/main/README.md
 - Approved memo: `docs/decision-memo.md`
 - Validation/AI record: `docs/validation-and-ai-use.md`
-- Launch post: `docs/launch-post.md`
-- Locked record: `docs/locked-changed-input-record.md` (do not rerun or edit the original prediction)
-- Video scripts and screen cues: `docs/video-speaking-scripts.md`; outlines: `docs/video-outlines.md`
-- Manifest to finish after recording: `docs/submission-manifest.csv`
+- Launch-post draft: `docs/launch-post.md`
+- Manifest: `docs/submission-manifest.csv`
+- Locked record (do not rerun or edit the prediction): `docs/locked-changed-input-record.md`
+- [Video 1 — Building with AI](https://youtu.be/pHQtCYyt7n0), 5:59; `docs/transcript-video-1.txt`
+- [Video 2 – Technical Walkthrough](https://youtu.be/OPAy9S3k8Uw), 9:50; `docs/transcript-video-2.txt`
+- [Video 3 – Investment Committee Presentation](https://youtu.be/OfsWtj6UYyU), 6:38; `docs/transcript-video-3.txt`
 
-## Do these in order
+The supplied transcript PDFs say the presenter confirmed reading the scripts word for word. Plain-text copies are in the exact required paths above. They have not been independently compared with audio or YouTube captions. Anonymous page requests and metadata were confirmed, and player metadata advertises English auto-generated captions; player metadata reports the initial state as OFF_RECOMMENDED; that is not a signed-out playback, visible-content, or transcript-correction check.
 
-1. **Independent cold run.** Send `docs/cold-run-request.md` to a friend. Provide only the public README link. Ask them to use a clean folder/computer and record real commands, environment, duration, first failure, any uncoached workaround and result. Copy `docs/evidence-templates/human-cold-run.md` to `docs/evidence/human-cold-run.md` only after the reviewer completes it; do not script or fill this in for them. If a failure needs repair, record the failed attempt and tested fix separately.
-2. **Reconcile final evidence and freeze.** Check memo, README, app, validation record, `docs/visible-output.json`, AI source packets and locked records for consistent amounts and dates. Do not change historical records to fit the presentation. Run `./tools/capstone.ps1 test`; then `./tools/capstone.ps1 links`. Preserve logs if useful. Commit and push any legitimate final evidence.
-3. **Record three videos.** Use `docs/video-speaking-scripts.md`, show your face and open each with the AI-use/ownership and educational/non-advice disclosures. Targets: 5:20 (max 6:00), 8:45 (max 10:00), 6:40 (max 8:00). Video 3 must open with CapitalGuard already running. Be accurate if the cold run is still pending. Explain the calculations in your own words.
-4. **Caption and correct actual transcripts.** Upload each actual video to YouTube as Public or Unlisted, never Private. Enable captions. Download the transcript for each recording and correct names, dates, tickers, amounts, units, percentages and finance terms. Save as `docs/transcript-video-1.txt`, `docs/transcript-video-2.txt`, and `docs/transcript-video-3.txt`. Never submit these scripts as transcripts.
-5. **Finish the 14-row manifest.** In `docs/submission-manifest.csv`, enter real GitHub permalinks, three direct video URLs, actual titles/durations, timestamp indices for rubric evidence, access checked while signed out, and frozen commit. Keep rows pending until the evidence exists. `./tools/capstone.ps1 status` and `links` are mechanical checks, not proof that you watched videos or that captions are accurate.
-6. **Submit to Brightspace.** Open the official FIN 43900 AI in Finance Capstone final assignment. Attach the exact frozen repository copies of `docs/decision-memo.md` and `docs/validation-and-ai-use.md`, plus `docs/launch-post.md`, the completed manifest and three corrected transcript `.txt` files (or exact link method the assignment specifies). Enter the public repo and three video links. Verify every attachment/link and save the actual Brightspace submission receipt. Do not mark submission complete without the receipt.
-7. **Final access check.** Open repository and videos in a signed-out browser; confirm videos are playable with captions. Preserve actual URLs, access result, timestamp indices, durations and receipt in the manifest/workspace.
+## Remaining steps, in order
 
-## Student-owned evidence still outstanding
+1. **Arrange the independent cold run.** Send `docs/cold-run-request.md` to a friend and give them only the public README link. Have them use a clean folder/computer, follow only the README, and record actual environment, commands, elapsed time, first failure, any uncoached adjustment, and visible result. Save their genuine notes in `docs/evidence/human-cold-run.md`; do not write this for them.
+2. **Check the videos while signed out.** Open each exact YouTube URL in a private/incognito browser without being signed in. Confirm the player actually plays, the video is Public or Unlisted rather than Private, and the English caption track can be selected. Check face visibility/disclosures in all three; specifically confirm Video 3 opens on the running application. Record only observed outcomes.
+3. **Review transcript accuracy.** Compare each `docs/transcript-video-{1,2,3}.txt` to the actual captions/audio. Correct material finance terminology, names, tickers, units and numbers; keep what was actually spoken. Do not treat the speaking outline as a transcript or claim that an unreviewed caption is corrected.
+4. **Add exact timestamp indices.** Use the player timeline and corrected transcript to note the actual start time for each required moment in each video. Do not estimate from the rehearsal outline. Add the indices and real access outcome in `docs/submission-manifest.csv`.
+5. **Freeze and verify the package.** Run `./tools/capstone.ps1 test`, `./tools/capstone.ps1 links`, and `./tools/capstone.ps1 status`. Resolve missing files and broken links. The status checker is mechanical; manually confirm the play, caption, webcam and timestamps. Record the final full Git commit in the manifest, commit/push genuine evidence, and check the public files again.
+6. **Submit in Brightspace.** Open the official FIN 43900 AI in Finance Capstone final assignment and verify the current upload fields/deadline. Attach the exact frozen copies of `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`, `docs/submission-manifest.csv`, `docs/transcript-video-1.txt`, `docs/transcript-video-2.txt`, and `docs/transcript-video-3.txt`. Enter the public repository and three YouTube links where requested; do not upload the video files. No Edition A/B artifact is required for the capstone under the published ruling. Verify each attachment/link and save the actual submission receipt.
 
-- Independent reviewer observations in `docs/evidence/human-cold-run.md`.
-- Three actual video URLs and measured durations.
-- Three corrected transcripts from actual recordings.
-- Timestamp indices for required evidence in each video.
-- Signed-out link and caption checks.
-- Completed final manifest and actual Brightspace attachments/receipt.
+## Open student-owned evidence
 
-No reviewer, recording, transcript or receipt is represented as complete yet. The published capstone report and AI review are genuine; no further Purdue request is needed.
+- Independent README-only cold-run record.
+- Signed-out actual playback and visual confirmation, including face/disclosures and Video 3 live-app opening.
+- Review/correction of each transcript against audio/captions.
+- Exact timestamp indices for required evidence in all three videos.
+- Final manifest fields, frozen commit and manual link results.
+- Brightspace upload and actual receipt.
+- The course GitHub repository does not contain the analytic-rubric file referenced by its submission architecture; check Brightspace for current criterion levels and any ranked-tier announcement. Do not infer them from the 400-point total.
+
+The repository, AI review, reconciliation, locked experiment and personal recommendations are already recorded. No cold-run, caption/playback check or Brightspace receipt is represented as complete.

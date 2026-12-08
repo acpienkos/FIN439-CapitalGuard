@@ -1,0 +1,165 @@
+TRANSCRIPT METADATA — NOT SPOKEN
+Title: FIN 43900 Capstone – CapitalGuard | Video 2: Technical Walkthrough
+Duration: 9:50
+Video: https://youtu.be/OPAy9S3k8Uw
+Source and verification: Student-supplied script-based transcript; presenter confirms the script was read word for word. Audio and YouTube captions have not been independently checked. No segment timestamps were supplied.
+
+SPOKEN TRANSCRIPT
+Hi, my name is Andrew Pienkos, and this is the technical walkthrough of CapitalGuard, my integrated financial
+analysis system.
+I used OpenAI Codex to assist with developing, testing, and documenting the application, and Purdue GenAI
+Studio to interpret financial disclosures.
+I personally reviewed the financial assumptions and evidence and made the final decisions. This project is for
+educational purposes and is not investment advice.
+CapitalGuard integrates an Amazon corporate financial forecast with a hypothetical investment portfolio to
+determine whether a new direct investment should be considered.
+The application is written in Python and uses Streamlit for its user interface. The README provides
+instructions for installing the dependencies, launching the application, and running the validation tests.
+The objective was to make the system reproducible so that another user could access the repository and
+independently run the application.
+I separated the financial calculations, application interface, source data, and validation tests to make the system
+easier to maintain and review.
+The financial integration is primarily handled within this Python file.
+As you can see on lines 16 through 18, I established bounded sensitivity controls for three major financial
+assumptions.
+Line 16 establishes the range for AWS revenue growth, line 17 establishes the range for consolidated gross
+margin, and line 18 establishes the range for future cash capital expenditures.
+These ranges allow users to test changes in financial assumptions without introducing completely unrestricted
+inputs.
+On lines 28 through 32, the application validates these inputs and rejects values that fall outside the established
+ranges.
+Beginning on line 35, I have a structured issuer evidence contract that allows the corporate finance component
+to communicate its results to the portfolio component.
+Lines 37 through 40 identify the company, the financial cutoff date, the currency, and the measurement units.
+Lines 43 through 46 communicate the minimum projected cash headroom, the year in which it occurs, and
+whether the accounting and funding requirements are satisfied.
+Beginning on line 115, the corporate function evaluates the selected scenario and constructs the annual financial
+forecast.
+
+On lines 127 and 128, cash headroom is calculated by subtracting the minimum operating cash requirement
+from projected ending cash.
+The weakest forecast year is then identified, and the results are incorporated into the issuer evidence contract.
+Beginning on line 146, the allocation function receives this corporate evidence alongside the portfolio
+information.
+As you can see on lines 148 through 152, the system verifies that the company, dates, currency, units, and
+model version are consistent before proceeding.
+The most important part of the integration begins on line 189, where the investment eligibility requirements are
+established.
+On line 191, the company must satisfy its projected funding requirements.
+On line 192, the company must have a defensible valuation range and sufficient margin of safety.
+Lines 193 through 197 evaluate the portfolio evidence, investment horizon, cash reserves, and exposure
+constraints.
+Line 199 combines these requirements, meaning every condition must pass before the system can recommend a
+positive direct allocation.
+Finally, on line 207, if any required condition fails, the recommended direct allocation is automatically set to
+zero.
+This prevents an attractive result in one area from overriding a material financial risk elsewhere and
+demonstrates how the two financial components are directly integrated.
+Now that I have explained the underlying code, I want to demonstrate how the financial calculations are
+presented within the application.
+The system uses a historical decision cutoff of September 10, 2026, rather than presenting its results as current
+market information.
+This chart displays Amazon's projected ending cash relative to the hypothetical $25 billion minimum operating
+cash requirement.
+Under the base scenario, the largest funding shortfall occurs in 2028, when projected cash falls approximately
+$11.18 billion below the required minimum.
+The company also falls below the minimum in 2029.
+Importantly, the accounting calculations reconcile, but that does not necessarily mean the company satisfies its
+funding requirements.
+The application provides the underlying annual financial results and financing assumptions, allowing users to
+investigate the causes of the funding shortfall.
+Rather than relying exclusively on the base case, the system evaluates low, base, and high scenarios.
+Although the high scenario satisfies the minimum funding requirement, it still has no additional cash cushion at
+its weakest point.
+I also tested Amazon's dependence on assumed financing availability.
+
+If both the assumed 2027 term debt issuance and revolver borrowing are unavailable, the projected funding
+shortfall increases to approximately $50.44 billion.
+This demonstrates that financing availability is material to the investment decision.
+The valuation component also provides several different financial perspectives.
+The discounted cash flow model produces a diagnostic core valuation subtotal of $39.05 per share, using a
+weighted average cost of capital of 11.67%.
+However, the present value of terminal cash flows exceeds 100% of operating enterprise value because the
+discounted explicit-period free cash flows are negative.
+This makes the valuation particularly sensitive to long-term assumptions.
+Additionally, Amazon's strategic assets lack a fully supported net valuation. Therefore, I do not present the
+DCF subtotal as a complete fair-value estimate.
+The comparable-company analysis also demonstrates substantial uncertainty. The enterprise-value-to-revenue
+estimates range from approximately $75 to $723 per share.
+The enterprise-value-to-EBITDA estimates are much closer together, but Walmart and Microsoft still have
+significantly different business models.
+Consequently, I kept these valuation methods separate rather than combining them into an unsupported
+fair-value range.
+The application also allows users to interactively change the corporate assumptions.
+For this demonstration, I will keep the base scenario selected, and increase AWS annual revenue growth by five
+percentage points, while holding the gross margin and capital expenditure assumptions constant.
+This isolates the effect of stronger AWS growth.
+As we can see, the diagnostic valuation increases to approximately $51.05 per share.
+The corporate funding position also improves.
+The minimum projected cash headroom increases from negative $11.18 billion to zero.
+The company now satisfies the minimum operating cash requirement across the forecast period.
+However, the recommended direct allocation remains zero because the valuation and portfolio evidence
+requirements remain unresolved.
+This demonstrates how a change in the corporate finance component flows through to the portfolio decision.
+I can then restore the original assumptions using the reset function.
+As you can see, the original funding shortfall has been restored.
+Now that I have demonstrated the corporate finance component, I want to explain how its results influence the
+portfolio investment decision.
+As we saw in the corporate forecast, Amazon has a projected funding shortfall of $11.18 billion under the base
+scenario.
+
+This information is directly transferred into the portfolio funding gate, which prevents the system from
+recommending a new direct investment.
+However, corporate funding is not the only requirement.
+The system independently evaluates issuer funding, valuation, and portfolio evidence. Resolving one of these
+issues does not automatically resolve the others.
+The hypothetical portfolio has a balance of $100,000 and a minimum five-year investment horizon.
+The portfolio already has 3.4% indirect exposure to Amazon through a synthetic diversified fund. This exposure
+must be considered when evaluating the portfolio's aggregate concentration.
+The position-sizing calculation evaluates direct exposure limits, aggregate exposure limits, available cash
+reserves, and the stress-loss budget.
+The most restrictive of these constraints determines the illustrative position size.
+This chart demonstrates how the maximum position size changes depending on the severity of a potential
+decline in Amazon's share price.
+Under a 30% decline in Amazon's share price, a direct position of approximately 3.33% would produce a loss of
+1% of the total portfolio from that direct position alone.
+However, this calculation does not capture losses from indirect Amazon exposure or broader portfolio
+movements.
+Ultimately, the distinction between an illustrative position-sizing ceiling and an approved investment is
+fundamental to the system.
+Finally, I want to demonstrate how the system incorporates generative AI and validates its financial
+calculations.
+The generative AI component interprets financial disclosures and identifies potentially overlapping economic
+events. This requires interpreting financial language rather than simply performing mathematical calculations.
+The application provides the underlying financial disclosures and the exact prompt submitted to Purdue GenAI
+Studio, making the AI review process transparent.
+The original AI responses and subsequent validation results were preserved, including unsuccessful responses,
+to maintain a transparent record of the development process.
+Before accepting an AI response, the system validates its structure, source citations, historical cutoff, and
+economic-event grouping.
+I then personally reviewed the AI's interpretation of the $21.3 billion OpenAI payment and confirmed that the
+overlapping disclosures described the same transaction.
+I also determined that Amazon's subsequent debt issuance was a separate economic event, without assuming
+that it directly financed the OpenAI payment.
+An unresolved material interpretation can defer committee use, but the AI cannot independently change the
+investment allocation.
+
+In addition to validating the AI output, I tested the underlying financial calculations against a published
+valuation example.
+This example comes from Professor Aswath Damodaran's valuation teaching materials.
+CapitalGuard successfully reproduces the expected enterprise value of $918 billion, and the expected equity
+value of $908 billion.
+This provides an external benchmark for the discounted cash flow calculation rather than relying exclusively on
+internal accounting agreement.
+The repository also contains 34 passing automated tests covering financial calculations, input validation,
+portfolio constraints, and failure conditions.
+One important test examines whether attractive valuation evidence can override insufficient corporate funding.
+The system correctly blocks the investment.
+Independent human reproduction using only the README remains an outstanding validation requirement.
+Ultimately, CapitalGuard demonstrates how corporate financial evidence can directly influence portfolio
+investment decisions.
+Although the system incorporates multiple financial and technical validation checks, the remaining evidence
+limitations and independent reproduction requirements prevent me from recommending immediate committee
+approval.
+CapitalGuard is designed to support financial judgment rather than replace it.
+Thank you.

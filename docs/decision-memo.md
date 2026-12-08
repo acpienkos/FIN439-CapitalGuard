@@ -31,4 +31,8 @@ The $25bn minimum cash balance, $25bn 2027 term issuance, $15bn revolver availab
 
 **Committee ask.** Maintain the approved 0% new direct allocation. Permit continued classroom use only while the system remains in revision. Reassess the financial action at the next filing and only after all three investment gates pass. Reassess system use after the independent cold run and evidence review. The recommendations are distinct: a system change in funding eligibility did not clear valuation or portfolio evidence.
 
+## Recorded presentations
+
+The three uploaded presentations are [Video 1 — Building with AI](https://youtu.be/pHQtCYyt7n0) (5:59), [Video 2 – Technical Walkthrough](https://youtu.be/OPAy9S3k8Uw) (9:50), and [Video 3 – Investment Committee Presentation](https://youtu.be/OfsWtj6UYyU) (6:38). The corresponding plain-text transcript files are `transcript-video-1.txt`, `transcript-video-2.txt`, and `transcript-video-3.txt` in `docs/`. The student supplied script-derived transcripts and confirms the scripts were read word for word. The assistant did not compare the words or visual evidence to the recordings. Logged-out playback and exact segment indices remain for the student to verify before submission.
+
 Sources, calculation details and genuine validation records: [evidence ledger](evidence-ledger.md), [source reconciliation](student-source-reconciliation.md), [locked experiment](locked-changed-input-record.md), and [validation and AI-use record](validation-and-ai-use.md).
