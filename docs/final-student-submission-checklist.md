@@ -19,7 +19,7 @@ The supplied transcript PDFs say the presenter confirmed reading the scripts wor
 
 ## Remaining steps, in order
 
-1. **Arrange the independent cold run.** Send `docs/cold-run-request.md` to a friend and give them only the public README link. Have them use a clean folder/computer, follow only the README, and record actual environment, commands, elapsed time, first failure, any uncoached adjustment, and visible result. Save their genuine notes in `docs/evidence/human-cold-run.md`; do not write this for them.
+1. **Record the independent launch accurately.** The student reports that a roommate independently launched the app successfully on their own computer after an initial failed attempt and remediation. Preserve both stages in `docs/evidence/human-cold-run.md`. Add the actual environment, commands, route, tested README version, date, output, or feedback only if the reviewer supplies those details. A successful launch does not establish comprehensive independent verification of financial results.
 2. **Check the videos while signed out.** Open each exact YouTube URL in a private/incognito browser without being signed in. Confirm the player actually plays, the video is Public or Unlisted rather than Private, and the English caption track can be selected. Check face visibility/disclosures in all three; specifically confirm Video 3 opens on the running application. Record only observed outcomes.
 3. **Review transcript accuracy.** Compare each `docs/transcript-video-{1,2,3}.txt` to the actual captions/audio. Correct material finance terminology, names, tickers, units and numbers; keep what was actually spoken. Do not treat the speaking outline as a transcript or claim that an unreviewed caption is corrected.
 4. **Add exact timestamp indices.** Use the player timeline and corrected transcript to note the actual start time for each required moment in each video. Do not estimate from the rehearsal outline. Add the indices and real access outcome in `docs/submission-manifest.csv`.
@@ -28,7 +28,7 @@ The supplied transcript PDFs say the presenter confirmed reading the scripts wor
 
 ## Open student-owned evidence
 
-- Independent README-only cold-run record.
+- Human launch record preserving the initial failure, remediation, and reported independent successful app launch; document the README-only path and financial-result checks only if independently established.
 - Signed-out actual playback and visual confirmation, including face/disclosures and Video 3 live-app opening.
 - Review/correction of each transcript against audio/captions.
 - Exact timestamp indices for required evidence in all three videos.
@@ -36,4 +36,4 @@ The supplied transcript PDFs say the presenter confirmed reading the scripts wor
 - Brightspace upload and actual receipt.
 - The course GitHub repository does not contain the analytic-rubric file referenced by its submission architecture; check Brightspace for current criterion levels and any ranked-tier announcement. Do not infer them from the 400-point total.
 
-The repository, AI review, reconciliation, locked experiment and personal recommendations are already recorded. No cold-run, caption/playback check or Brightspace receipt is represented as complete.
+The repository, AI review, reconciliation, locked experiment and personal recommendations are already recorded. An independent app launch is reported; comprehensive independent financial-result verification, caption/playback checks and Brightspace receipt are not represented as complete.

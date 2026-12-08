@@ -1,5 +1,7 @@
 # Phase 3 adversarial review
 
+This is a historical phase review. Its remaining-work list predates the later student report that a roommate independently launched the app successfully. See [the current human launch record](evidence/human-cold-run.md); that launch does not establish comprehensive independent verification of financial results.
+
 These are separate professional review lenses applied to the same development case. They are not external reviews, class-rank estimates or instructor endorsements.
 
 | Perspective | Strongest evidence | Substantive weakness or possible misreading | Difficult question and development disposition |

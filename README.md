@@ -14,7 +14,7 @@ At the September 10, 2026 retrospective cutoff, base-case cash headroom reaches 
 - [Video 2 — Technical Walkthrough](https://youtu.be/OPAy9S3k8Uw), 9:50 · [transcript](docs/transcript-video-2.txt)
 - [Video 3 — Investment Committee Presentation](https://youtu.be/OfsWtj6UYyU), 6:38 · [transcript](docs/transcript-video-3.txt)
 
-Transcript text came from supplied PDFs; the presenter says the scripts were read word for word. Audio and caption accuracy have not been independently checked. The independent README-only cold run initially failed. Assisted troubleshooting followed, but a successful launch is not confirmed. See [the actual findings and pending details](docs/evidence/human-cold-run.md); automated tests are not a substitute for an independent human run.
+Transcript text came from supplied PDFs; the presenter says the scripts were read word for word. Audio and caption accuracy have not been independently checked. The initial independent launch attempt failed; after reported remediation, the student reports that a roommate independently launched the app successfully on their own computer. This confirms an application launch, not a README-only reproduction or comprehensive verification of financial results. See the [launch record and limits](docs/evidence/human-cold-run.md); automated tests and a successful launch do not independently verify every result.
 
 ## Before you start
 

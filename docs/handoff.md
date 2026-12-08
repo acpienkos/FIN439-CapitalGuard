@@ -4,7 +4,7 @@
 
 - Public repository: https://github.com/acpienkos/FIN439-CapitalGuard. The current verified commit is the latest `main` on GitHub; run `git rev-parse HEAD` and `git ls-remote origin refs/heads/main` to confirm the exact synchronized hash.
 - Local repository: `%USERPROFILE%\Documents\Codex\CapitalGuard`. Previous Project 1 and Project 2 submissions were not modified.
-- Approved recommendations: **0% new direct AMZN exposure** and **Revise before committee use**. The student personally approved both. The three YouTube videos and student-supplied script-derived plain-text transcripts are present. Independent cold run, logged-out visual/playback check, caption correction, exact video timestamp indices, final manifest verification and Brightspace receipt remain outstanding.
+- Approved recommendations: **0% new direct AMZN exposure** and **Revise before committee use**. The student personally approved both. The three YouTube videos and student-supplied script-derived plain-text transcripts are present. The student reports that a roommate independently launched the app successfully; details are recorded in [the human launch record](evidence/human-cold-run.md). This is not comprehensive independent verification of financial results. Logged-out visual/playback check, caption correction, exact video timestamp indices, final manifest verification and Brightspace receipt remain outstanding.
 - Do not make another Purdue API request or rerun the designated Locked Changed-Input experiment. Its prediction and full record are published and preserved.
 
 ## Launch and ordinary checks
@@ -33,7 +33,7 @@ The actual AI review and human dispositions, source reconciliation, seven policy
 
 ## Exact next steps
 
-1. Send [cold-run request](cold-run-request.md) with only the public README to an independent person. Preserve their real observations using `docs/evidence-templates/human-cold-run.md`; publish a completed record only after they perform the run.
+1. If available, add the roommate's actual setup details and feedback to [the human launch record](evidence/human-cold-run.md). Do not characterize the reported launch as comprehensive financial validation.
 2. In a signed-out browser, play all three links in the README; check face/disclosures, English captions, and that Video 3 opens on the live app. Review each supplied transcript against the actual captions/audio, correct material terms, and add exact timestamp indices.
 3. Complete `docs/submission-manifest.csv` with observed access/caption results, timestamp indices and final frozen file links. Run `./tools/capstone.ps1 status` and `links`, then push the genuine final evidence. The automated tools are not substitutes for playback.
 4. In Brightspace’s official FIN 43900 Capstone final assignment, attach the frozen `docs/decision-memo.md`, `docs/validation-and-ai-use.md`, `docs/launch-post.md`, `docs/submission-manifest.csv`, and the three transcript files. Enter the public repository and YouTube links where requested. Verify each item and save the real receipt; check Brightspace for exact fields/deadline.

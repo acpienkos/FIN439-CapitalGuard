@@ -1,6 +1,6 @@
 # CapitalGuard video speaking outlines
 
-These are pre-recording rehearsal outlines; the companion [speaking scripts and screen cues](video-speaking-scripts.md) add conversational prompts. The three uploaded videos and supplied transcripts are linked in the README. These outlines are not transcripts and their estimated section times are not recording timestamps. The independent README-only cold run remains pending; describe it as pending unless genuine evidence is completed first.
+These are historical pre-recording rehearsal outlines; the companion [speaking scripts and screen cues](video-speaking-scripts.md) add conversational prompts. The three uploaded videos and supplied transcripts are linked in the README. These outlines are not transcripts and their estimated section times are not recording timestamps. Their cold-run wording reflects preparation-time status; the student now reports a roommate's independent successful app launch. See [the current human launch record](evidence/human-cold-run.md), which distinguishes that launch from README-only reproduction and comprehensive financial-result verification.
 
 ## Opening disclosure for each video
 

@@ -1,6 +1,6 @@
 # Video speaking scripts and on-screen cues
 
-These are conversational prompts, not transcripts. Use your own phrasing, show your face, and adapt to the actual frozen app. Target times are below course maxima. The opening disclosures are required in each recording. Do not claim the independent cold run or Brightspace submission is finished.
+These are historical conversational prompts, not transcripts. They record preparation-time status and are retained for provenance; do not use their cold-run wording as the current status. The student now reports a roommate's independent successful app launch; the current account and its limits are in [the human launch record](evidence/human-cold-run.md). This does not establish comprehensive financial-result verification. Use your own phrasing, show your face, and adapt to the actual frozen app. Target times are below course maxima. The opening disclosures are required in each recording.
 
 ## Video 1 — Building with AI (target 5:20; maximum 6:00)
 
